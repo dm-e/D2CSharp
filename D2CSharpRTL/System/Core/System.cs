@@ -10,29 +10,41 @@ namespace System
 {
 
     /*
-      D2CSharp Runtime Library (RTL)
+  D2C Runtime Library (RTL)
 
-  This C# source file provides independent runtime helpers and mock
-  implementations for D2CSharp. These helpers serve as a
-  starting point for manual completion of the C# runtime library.
+  This C# source file is a runtime counterpart of the shared Delphi
+  mock interfaces used by the source code converters developed by t2t-soft.
+  The shared interfaces serve as the basis for generating mock implementations
+  in various target languages. This file targets C# and may contain manually
+  completed runtime functionality.
 
-      Copyright (c) 2026 Dr. Detlef Meyer-Eltz, t2t-soft
-      SPDX-License-Identifier: Apache-2.0
+  The shared mock interfaces were originally developed for D2CSharp.
+  They are based on publicly available API documentation and independently
+  developed declarations, rather than proprietary Embarcadero RTL
+  implementation source code.
 
-      Licensed under the Apache License, Version 2.0 (the "License");
-      you may not use this file except in compliance with the License.
-      You may obtain a copy of the License at
+  Copyright (c) 2026 Dr. Detlef Meyer-Eltz, t2t-soft
+  SPDX-License-Identifier: Apache-2.0
 
-          https://www.apache.org/licenses/LICENSE-2.0
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
 
-      Unless required by applicable law or agreed to in writing, software
-      distributed under the License is distributed on an "AS IS" BASIS,
-      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-      See the License for the specific language governing permissions and
-      limitations under the License.
+      https://www.apache.org/licenses/LICENSE-2.0
 
-      Part of the D2CSharp project by t2t-soft. See LICENSE and NOTICE.
-    */
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+
+  Part of the shared runtime library infrastructure of t2t-soft.
+  See LICENSE and NOTICE.
+
+  Unit-specific notes:
+
+  Provides C# runtime helpers and compatibility implementations corresponding to the System mock unit.
+*/
 
     public struct TResStringRec
     {

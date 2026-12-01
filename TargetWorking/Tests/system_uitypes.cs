@@ -9,6 +9,31 @@ using static System_uitypes.System_uitypesInterface;
 namespace System_uitypes
 {
 
+    /*
+      D2CSharp test file
+
+      Original source language: Delphi (Pascal).
+      The corresponding C# files are automatically translated from the
+      Delphi source files by D2CSharp.
+      This notice is retained unchanged in both versions.
+
+      Copyright (c) 2026 Dr. Detlef Meyer-Eltz, t2t-soft
+      SPDX-License-Identifier: Apache-2.0
+
+      Licensed under the Apache License, Version 2.0 (the "License");
+      you may not use this file except in compliance with the License.
+      You may obtain a copy of the License at
+
+          https://www.apache.org/licenses/LICENSE-2.0
+
+      Unless required by applicable law or agreed to in writing, software
+      distributed under the License is distributed on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+      See the License for the specific language governing permissions and
+      limitations under the License.
+
+      Part of the D2CSharp project by t2t-soft. See LICENSE and NOTICE.
+    */
 
 
     public class System_uitypesInterface
@@ -194,8 +219,8 @@ namespace System_uitypes
             try
             {
                 result = ((int)DelphiTypeSize.Integer == (int)DelphiTypeSize.Integer);
-                result = result && (mrYes == 6);
-                result = result && (mrNone == 0);
+                result = result && (((int)(mrYes)) == 6);
+                result = result && (((int)(mrNone)) == 0);
             }
             catch
             {
@@ -379,9 +404,9 @@ namespace System_uitypes
             try
             {
                 result = ((int)DelphiTypeSize.Cardinal == 4);
-                result = result && (TAlphaColorRec.Red == 0xFFFF0000);
-                result = result && (TAlphaColorRec.Green == 0xFF008000);
-                result = result && (TAlphaColorRec.Blue == 0xFF0000FF);
+                result = result && (((uint)(TAlphaColorRec.Red)) == 0xFFFF0000);
+                result = result && (((uint)(TAlphaColorRec.Green)) == 0xFF008000);
+                result = result && (((uint)(TAlphaColorRec.Blue)) == 0xFF0000FF);
             }
             catch
             {
@@ -395,10 +420,10 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (TAlphaColorRec.Lime == 0xFF00FF00);
-                result = result && (TAlphaColorRec.Yellow == 0xFFFFFF00);
-                result = result && (TAlphaColorRec.Aqua == 0xFF00FFFF);
-                result = result && (TAlphaColorRec.Fuchsia == 0xFFFF00FF);
+                result = (((uint)(TAlphaColorRec.Lime)) == 0xFF00FF00);
+                result = result && (((uint)(TAlphaColorRec.Yellow)) == 0xFFFFFF00);
+                result = result && (((uint)(TAlphaColorRec.Aqua)) == 0xFF00FFFF);
+                result = result && (((uint)(TAlphaColorRec.Fuchsia)) == 0xFFFF00FF);
             }
             catch
             {
@@ -412,10 +437,10 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (TAlphaColorRec.Black == 0xFF000000);
-                result = result && (TAlphaColorRec.White == 0xFFFFFFFF);
-                result = result && (TAlphaColorRec.Null == 0);
-                result = result && (TAlphaColorRec.Alpha == 0xFF000000);
+                result = (((uint)(TAlphaColorRec.Black)) == 0xFF000000);
+                result = result && (((uint)(TAlphaColorRec.White)) == 0xFFFFFFFF);
+                result = result && (((uint)(TAlphaColorRec.Null)) == 0);
+                result = result && (((uint)(TAlphaColorRec.Alpha)) == 0xFF000000);
             }
             catch
             {
@@ -429,11 +454,11 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (TAlphaColorRec.Orange == 0xFFFFA500);
-                result = result && (TAlphaColorRec.Navy == 0xFF000080);
-                result = result && (TAlphaColorRec.Purple == 0xFF800080);
-                result = result && (TAlphaColorRec.Coral == 0xFFFF7F50);
-                result = result && (TAlphaColorRec.Silver == 0xFFC0C0C0);
+                result = (((uint)(TAlphaColorRec.Orange)) == 0xFFFFA500);
+                result = result && (((uint)(TAlphaColorRec.Navy)) == 0xFF000080);
+                result = result && (((uint)(TAlphaColorRec.Purple)) == 0xFF800080);
+                result = result && (((uint)(TAlphaColorRec.Coral)) == 0xFFFF7F50);
+                result = result && (((uint)(TAlphaColorRec.Silver)) == 0xFFC0C0C0);
             }
             catch
             {
@@ -468,7 +493,7 @@ namespace System_uitypes
             TAlphaColorRec R = TAlphaColorRec.CreateRecord();
             try
             {
-                R.Color = 0xA1B2C3D4;
+                R.Color = ((uint)(0xA1B2C3D4));
                 result = R.A == 0xA1;
                 result = result && (R.R == 0xB2);
                 result = result && (R.G == 0xC3);
@@ -487,12 +512,12 @@ namespace System_uitypes
             TAlphaColorRec R = TAlphaColorRec.CreateRecord();
             try
             {
-                R.Color = unchecked((uint)0);
+                R.Color = ((uint)(0));
                 R.A = 0xAA;
                 R.R = 0xBB;
                 R.G = 0xCC;
                 R.B = 0xDD;
-                result = R.Color == 0xAABBCCDD;
+                result = R.Color == ((uint)(0xAABBCCDD));
             }
             catch
             {
@@ -507,9 +532,9 @@ namespace System_uitypes
             TAlphaColorRec R = TAlphaColorRec.CreateRecord();
             try
             {
-                R.Color = unchecked((uint)0x10203040);
+                R.Color = ((uint)(0x10203040));
                 R.G = 0x99;
-                result = R.Color == unchecked((uint)0x10209940);
+                result = R.Color == ((uint)(0x10209940));
                 result = result && (R.A == 0x10);
                 result = result && (R.R == 0x20);
                 result = result && (R.B == 0x40);
@@ -527,7 +552,7 @@ namespace System_uitypes
             TAlphaColorRec R = TAlphaColorRec.CreateRecord();
             try
             {
-                R.Color = unchecked((uint)0x12345678);
+                R.Color = ((uint)(0x12345678));
                 result = R.HiWord == 0x5678;
                 result = result && (R.LoWord == 0x1234);
             }
@@ -545,11 +570,11 @@ namespace System_uitypes
             TAlphaColorRec B = TAlphaColorRec.CreateRecord();
             try
             {
-                A.Color = 0xAABBCCDD;
+                A.Color = ((uint)(0xAABBCCDD));
                 B = A;
                 B.R = 0x11;
-                result = A.Color == 0xAABBCCDD;
-                result = result && (B.Color == 0xAA11CCDD);
+                result = A.Color == ((uint)(0xAABBCCDD));
+                result = result && (B.Color == ((uint)(0xAA11CCDD)));
             }
             catch
             {
@@ -587,13 +612,13 @@ namespace System_uitypes
             {
                 TAlphaColorRec System_uitypes__0 = R.Value;
 
-                System_uitypes__0.Color = unchecked((uint)0x11223344);
+                System_uitypes__0.Color = ((uint)(0x11223344));
                 R.Value = System_uitypes__0;
                 P = R.AsPointer();
                 TAlphaColorRec System_uitypes__1 = P.Deref();
                 System_uitypes__1.A = 0xFE;
                 P.Assign(System_uitypes__1);
-                result = R.Value.Color == 0xFE223344;
+                result = R.Value.Color == ((uint)(0xFE223344));
             }
             catch
             {
@@ -649,14 +674,14 @@ namespace System_uitypes
             TAlphaColorRec R = TAlphaColorRec.CreateRecord();
             try
             {
-                R.Color = unchecked((uint)0x00123456);
+                R.Color = ((uint)(0x00123456));
                 R.A = 0xEF;
-                result = R.Color == 0xEF123456;
+                result = R.Color == ((uint)(0xEF123456));
                 result = result && (R.R == 0x12);
                 result = result && (R.G == 0x34);
                 result = result && (R.B == 0x56);
                 R.A = 0;
-                result = result && (R.Color == unchecked((uint)0x00123456));
+                result = result && (R.Color == ((uint)(0x00123456)));
             }
             catch
             {
@@ -671,10 +696,10 @@ namespace System_uitypes
             TAlphaColorRec R = TAlphaColorRec.CreateRecord();
             try
             {
-                R.Color = unchecked((uint)0);
+                R.Color = ((uint)(0));
                 R.HiWord = 0x3344;
                 R.LoWord = 0x1122;
-                result = R.Color == unchecked((uint)0x11223344);
+                result = R.Color == ((uint)(0x11223344));
                 result = result && (R.A == 0x11);
                 result = result && (R.R == 0x22);
                 result = result && (R.G == 0x33);
@@ -693,15 +718,15 @@ namespace System_uitypes
             TAlphaColorRec R = TAlphaColorRec.CreateRecord();
             try
             {
-                R.Color = unchecked((uint)0x10203040);
+                R.Color = ((uint)(0x10203040));
                 R.B = 0xDD;
-                result = R.Color == unchecked((uint)0x102030DD);
+                result = R.Color == ((uint)(0x102030DD));
                 R.G = 0xCC;
-                result = result && (R.Color == unchecked((uint)0x1020CCDD));
+                result = result && (R.Color == ((uint)(0x1020CCDD)));
                 R.R = 0xBB;
-                result = result && (R.Color == unchecked((uint)0x10BBCCDD));
+                result = result && (R.Color == ((uint)(0x10BBCCDD)));
                 R.A = 0xAA;
-                result = result && (R.Color == 0xAABBCCDD);
+                result = result && (R.Color == ((uint)(0xAABBCCDD)));
             }
             catch
             {
@@ -716,7 +741,7 @@ namespace System_uitypes
             TAlphaColorRec R = TAlphaColorRec.CreateRecord();
             try
             {
-                R.Color = 0xFFFFFFFF;
+                R.Color = ((uint)(0xFFFFFFFF));
                 result = (R.A == 255);
                 result = result && (R.R == 255);
                 result = result && (R.G == 255);
@@ -725,7 +750,7 @@ namespace System_uitypes
                 R.G = 0;
                 R.R = 0;
                 R.A = 0;
-                result = result && (R.Color == unchecked((uint)0));
+                result = result && (R.Color == ((uint)(0)));
             }
             catch
             {
@@ -743,7 +768,7 @@ namespace System_uitypes
             {
                 TAlphaColorRec System_uitypes__2 = R.Value;
 
-                System_uitypes__2.Color = unchecked((uint)0x12345678);
+                System_uitypes__2.Color = ((uint)(0x12345678));
                 R.Value = System_uitypes__2;
                 P = R.AsPointer().ToUntypedPointer().As<byte>();
                 result = P.Deref() == 0x78;
@@ -770,17 +795,17 @@ namespace System_uitypes
             {
                 TAlphaColorRec System_uitypes__3 = R.Value;
 
-                System_uitypes__3.Color = unchecked((uint)0x12345678);
+                System_uitypes__3.Color = ((uint)(0x12345678));
                 R.Value = System_uitypes__3;
                 P = R.AsPointer();
                 TAlphaColorRec System_uitypes__4 = P.Deref();
                 System_uitypes__4.G = 0xAB;
                 P.Assign(System_uitypes__4);
-                result = R.Value.Color == unchecked((uint)0x1234AB78);
+                result = R.Value.Color == ((uint)(0x1234AB78));
                 TAlphaColorRec System_uitypes__5 = P.Deref();
                 System_uitypes__5.A = 0xEF;
                 P.Assign(System_uitypes__5);
-                result = result && (R.Value.Color == 0xEF34AB78);
+                result = result && (R.Value.Color == ((uint)(0xEF34AB78)));
                 result = result && (P.Deref().R == 0x34);
                 result = result && (P.Deref().B == 0x78);
             }
@@ -799,12 +824,12 @@ namespace System_uitypes
                 Items[iItems] = TAlphaColorRec.CreateRecord();
             try
             {
-                Items[0].Color = unchecked((uint)0x11223344);
-                Items[1].Color = unchecked((uint)0x55667788);
+                Items[0].Color = ((uint)(0x11223344));
+                Items[1].Color = ((uint)(0x55667788));
                 Items[1] = Items[0];
                 Items[1].B = 0x99;
-                result = Items[0].Color == unchecked((uint)0x11223344);
-                result = result && (Items[1].Color == unchecked((uint)0x11223399));
+                result = Items[0].Color == ((uint)(0x11223344));
+                result = result && (Items[1].Color == ((uint)(0x11223399)));
             }
             catch
             {
@@ -840,13 +865,13 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = TAlphaColorRec.LtGray == 0xFFC0C0C0;
-                result = result && (TAlphaColorRec.MedGray == 0xFFA0A0A0);
-                result = result && (TAlphaColorRec.DkGray == 0xFF808080);
-                result = result && (TAlphaColorRec.MoneyGreen == 0xFFC0DCC0);
+                result = ((uint)(TAlphaColorRec.LtGray)) == 0xFFC0C0C0;
+                result = result && (((uint)(TAlphaColorRec.MedGray)) == 0xFFA0A0A0);
+                result = result && (((uint)(TAlphaColorRec.DkGray)) == 0xFF808080);
+                result = result && (((uint)(TAlphaColorRec.MoneyGreen)) == 0xFFC0DCC0);
                 // Historical RTL revisions differ on the RGB bytes of these names.
-                result = result && ((TAlphaColorRec.LegacySkyBlue & 0xFF000000) == 0xFF000000);
-                result = result && ((TAlphaColorRec.Cream & 0xFF000000) == 0xFF000000);
+                result = result && ((((uint)(TAlphaColorRec.LegacySkyBlue)) & 0xFF000000) == 0xFF000000);
+                result = result && ((((uint)(TAlphaColorRec.Cream)) & 0xFF000000) == 0xFF000000);
             }
             catch
             {
@@ -862,7 +887,7 @@ namespace System_uitypes
         public static int SUT_AlphaColorRGBCallback(uint Color)
         {
             int result = 0;
-            result = ((int)(Color & 0x00FFFFFF));
+            result = unchecked((int)(((uint)(Color)) & 0x00FFFFFF));
             return result;
         }
 
@@ -876,7 +901,7 @@ namespace System_uitypes
                 try
                 {
                     TAlphaColorRec.ColorToRGB = SUT_AlphaColorRGBCallback;
-                    result = TAlphaColorRec.ColorToRGB(0xAB102030) == 0x102030;
+                    result = TAlphaColorRec.ColorToRGB(((uint)(0xAB102030))) == 0x102030;
                 }
                 finally
                 {
@@ -898,15 +923,15 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (TAlphaColorRec.Aliceblue == 0xFFF0F8FF);
-                result = result && (TAlphaColorRec.Antiquewhite == 0xFFFAEBD7);
-                result = result && (TAlphaColorRec.Aqua == 0xFF00FFFF);
-                result = result && (TAlphaColorRec.Aquamarine == 0xFF7FFFD4);
-                result = result && (TAlphaColorRec.Azure == 0xFFF0FFFF);
-                result = result && (TAlphaColorRec.Beige == 0xFFF5F5DC);
-                result = result && (TAlphaColorRec.Bisque == 0xFFFFE4C4);
-                result = result && (TAlphaColorRec.Black == 0xFF000000);
-                result = result && (TAlphaColorRec.Blanchedalmond == 0xFFFFEBCD);
+                result = (((uint)(TAlphaColorRec.Aliceblue)) == 0xFFF0F8FF);
+                result = result && (((uint)(TAlphaColorRec.Antiquewhite)) == 0xFFFAEBD7);
+                result = result && (((uint)(TAlphaColorRec.Aqua)) == 0xFF00FFFF);
+                result = result && (((uint)(TAlphaColorRec.Aquamarine)) == 0xFF7FFFD4);
+                result = result && (((uint)(TAlphaColorRec.Azure)) == 0xFFF0FFFF);
+                result = result && (((uint)(TAlphaColorRec.Beige)) == 0xFFF5F5DC);
+                result = result && (((uint)(TAlphaColorRec.Bisque)) == 0xFFFFE4C4);
+                result = result && (((uint)(TAlphaColorRec.Black)) == 0xFF000000);
+                result = result && (((uint)(TAlphaColorRec.Blanchedalmond)) == 0xFFFFEBCD);
             }
             catch
             {
@@ -920,15 +945,15 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (TAlphaColorRec.Blue == 0xFF0000FF);
-                result = result && (TAlphaColorRec.Blueviolet == 0xFF8A2BE2);
-                result = result && (TAlphaColorRec.Brown == 0xFFA52A2A);
-                result = result && (TAlphaColorRec.Burlywood == 0xFFDEB887);
-                result = result && (TAlphaColorRec.Cadetblue == 0xFF5F9EA0);
-                result = result && (TAlphaColorRec.Chartreuse == 0xFF7FFF00);
-                result = result && (TAlphaColorRec.Chocolate == 0xFFD2691E);
-                result = result && (TAlphaColorRec.Coral == 0xFFFF7F50);
-                result = result && (TAlphaColorRec.Cornflowerblue == 0xFF6495ED);
+                result = (((uint)(TAlphaColorRec.Blue)) == 0xFF0000FF);
+                result = result && (((uint)(TAlphaColorRec.Blueviolet)) == 0xFF8A2BE2);
+                result = result && (((uint)(TAlphaColorRec.Brown)) == 0xFFA52A2A);
+                result = result && (((uint)(TAlphaColorRec.Burlywood)) == 0xFFDEB887);
+                result = result && (((uint)(TAlphaColorRec.Cadetblue)) == 0xFF5F9EA0);
+                result = result && (((uint)(TAlphaColorRec.Chartreuse)) == 0xFF7FFF00);
+                result = result && (((uint)(TAlphaColorRec.Chocolate)) == 0xFFD2691E);
+                result = result && (((uint)(TAlphaColorRec.Coral)) == 0xFFFF7F50);
+                result = result && (((uint)(TAlphaColorRec.Cornflowerblue)) == 0xFF6495ED);
             }
             catch
             {
@@ -942,15 +967,15 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (TAlphaColorRec.Cornsilk == 0xFFFFF8DC);
-                result = result && (TAlphaColorRec.Crimson == 0xFFDC143C);
-                result = result && (TAlphaColorRec.Cyan == 0xFF00FFFF);
-                result = result && (TAlphaColorRec.Darkblue == 0xFF00008B);
-                result = result && (TAlphaColorRec.Darkcyan == 0xFF008B8B);
-                result = result && (TAlphaColorRec.Darkgoldenrod == 0xFFB8860B);
-                result = result && (TAlphaColorRec.Darkgray == 0xFFA9A9A9);
-                result = result && (TAlphaColorRec.Darkgreen == 0xFF006400);
-                result = result && (TAlphaColorRec.Darkgrey == 0xFFA9A9A9);
+                result = (((uint)(TAlphaColorRec.Cornsilk)) == 0xFFFFF8DC);
+                result = result && (((uint)(TAlphaColorRec.Crimson)) == 0xFFDC143C);
+                result = result && (((uint)(TAlphaColorRec.Cyan)) == 0xFF00FFFF);
+                result = result && (((uint)(TAlphaColorRec.Darkblue)) == 0xFF00008B);
+                result = result && (((uint)(TAlphaColorRec.Darkcyan)) == 0xFF008B8B);
+                result = result && (((uint)(TAlphaColorRec.Darkgoldenrod)) == 0xFFB8860B);
+                result = result && (((uint)(TAlphaColorRec.Darkgray)) == 0xFFA9A9A9);
+                result = result && (((uint)(TAlphaColorRec.Darkgreen)) == 0xFF006400);
+                result = result && (((uint)(TAlphaColorRec.Darkgrey)) == 0xFFA9A9A9);
             }
             catch
             {
@@ -964,15 +989,15 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (TAlphaColorRec.Darkkhaki == 0xFFBDB76B);
-                result = result && (TAlphaColorRec.Darkmagenta == 0xFF8B008B);
-                result = result && (TAlphaColorRec.Darkolivegreen == 0xFF556B2F);
-                result = result && (TAlphaColorRec.Darkorange == 0xFFFF8C00);
-                result = result && (TAlphaColorRec.Darkorchid == 0xFF9932CC);
-                result = result && (TAlphaColorRec.Darkred == 0xFF8B0000);
-                result = result && (TAlphaColorRec.Darksalmon == 0xFFE9967A);
-                result = result && (TAlphaColorRec.Darkseagreen == 0xFF8FBC8F);
-                result = result && (TAlphaColorRec.Darkslateblue == 0xFF483D8B);
+                result = (((uint)(TAlphaColorRec.Darkkhaki)) == 0xFFBDB76B);
+                result = result && (((uint)(TAlphaColorRec.Darkmagenta)) == 0xFF8B008B);
+                result = result && (((uint)(TAlphaColorRec.Darkolivegreen)) == 0xFF556B2F);
+                result = result && (((uint)(TAlphaColorRec.Darkorange)) == 0xFFFF8C00);
+                result = result && (((uint)(TAlphaColorRec.Darkorchid)) == 0xFF9932CC);
+                result = result && (((uint)(TAlphaColorRec.Darkred)) == 0xFF8B0000);
+                result = result && (((uint)(TAlphaColorRec.Darksalmon)) == 0xFFE9967A);
+                result = result && (((uint)(TAlphaColorRec.Darkseagreen)) == 0xFF8FBC8F);
+                result = result && (((uint)(TAlphaColorRec.Darkslateblue)) == 0xFF483D8B);
             }
             catch
             {
@@ -986,15 +1011,15 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (TAlphaColorRec.Darkslategray == 0xFF2F4F4F);
-                result = result && (TAlphaColorRec.Darkslategrey == 0xFF2F4F4F);
-                result = result && (TAlphaColorRec.Darkturquoise == 0xFF00CED1);
-                result = result && (TAlphaColorRec.Darkviolet == 0xFF9400D3);
-                result = result && (TAlphaColorRec.Deeppink == 0xFFFF1493);
-                result = result && (TAlphaColorRec.Deepskyblue == 0xFF00BFFF);
-                result = result && (TAlphaColorRec.Dimgray == 0xFF696969);
-                result = result && (TAlphaColorRec.Dimgrey == 0xFF696969);
-                result = result && (TAlphaColorRec.Dodgerblue == 0xFF1E90FF);
+                result = (((uint)(TAlphaColorRec.Darkslategray)) == 0xFF2F4F4F);
+                result = result && (((uint)(TAlphaColorRec.Darkslategrey)) == 0xFF2F4F4F);
+                result = result && (((uint)(TAlphaColorRec.Darkturquoise)) == 0xFF00CED1);
+                result = result && (((uint)(TAlphaColorRec.Darkviolet)) == 0xFF9400D3);
+                result = result && (((uint)(TAlphaColorRec.Deeppink)) == 0xFFFF1493);
+                result = result && (((uint)(TAlphaColorRec.Deepskyblue)) == 0xFF00BFFF);
+                result = result && (((uint)(TAlphaColorRec.Dimgray)) == 0xFF696969);
+                result = result && (((uint)(TAlphaColorRec.Dimgrey)) == 0xFF696969);
+                result = result && (((uint)(TAlphaColorRec.Dodgerblue)) == 0xFF1E90FF);
             }
             catch
             {
@@ -1008,15 +1033,15 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (TAlphaColorRec.Firebrick == 0xFFB22222);
-                result = result && (TAlphaColorRec.Floralwhite == 0xFFFFFAF0);
-                result = result && (TAlphaColorRec.Forestgreen == 0xFF228B22);
-                result = result && (TAlphaColorRec.Fuchsia == 0xFFFF00FF);
-                result = result && (TAlphaColorRec.Gainsboro == 0xFFDCDCDC);
-                result = result && (TAlphaColorRec.Ghostwhite == 0xFFF8F8FF);
-                result = result && (TAlphaColorRec.Gold == 0xFFFFD700);
-                result = result && (TAlphaColorRec.Goldenrod == 0xFFDAA520);
-                result = result && (TAlphaColorRec.Gray == 0xFF808080);
+                result = (((uint)(TAlphaColorRec.Firebrick)) == 0xFFB22222);
+                result = result && (((uint)(TAlphaColorRec.Floralwhite)) == 0xFFFFFAF0);
+                result = result && (((uint)(TAlphaColorRec.Forestgreen)) == 0xFF228B22);
+                result = result && (((uint)(TAlphaColorRec.Fuchsia)) == 0xFFFF00FF);
+                result = result && (((uint)(TAlphaColorRec.Gainsboro)) == 0xFFDCDCDC);
+                result = result && (((uint)(TAlphaColorRec.Ghostwhite)) == 0xFFF8F8FF);
+                result = result && (((uint)(TAlphaColorRec.Gold)) == 0xFFFFD700);
+                result = result && (((uint)(TAlphaColorRec.Goldenrod)) == 0xFFDAA520);
+                result = result && (((uint)(TAlphaColorRec.Gray)) == 0xFF808080);
             }
             catch
             {
@@ -1030,15 +1055,15 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (TAlphaColorRec.Green == 0xFF008000);
-                result = result && (TAlphaColorRec.Greenyellow == 0xFFADFF2F);
-                result = result && (TAlphaColorRec.Grey == 0xFF808080);
-                result = result && (TAlphaColorRec.Honeydew == 0xFFF0FFF0);
-                result = result && (TAlphaColorRec.Hotpink == 0xFFFF69B4);
-                result = result && (TAlphaColorRec.Indianred == 0xFFCD5C5C);
-                result = result && (TAlphaColorRec.Indigo == 0xFF4B0082);
-                result = result && (TAlphaColorRec.Ivory == 0xFFFFFFF0);
-                result = result && (TAlphaColorRec.Khaki == 0xFFF0E68C);
+                result = (((uint)(TAlphaColorRec.Green)) == 0xFF008000);
+                result = result && (((uint)(TAlphaColorRec.Greenyellow)) == 0xFFADFF2F);
+                result = result && (((uint)(TAlphaColorRec.Grey)) == 0xFF808080);
+                result = result && (((uint)(TAlphaColorRec.Honeydew)) == 0xFFF0FFF0);
+                result = result && (((uint)(TAlphaColorRec.Hotpink)) == 0xFFFF69B4);
+                result = result && (((uint)(TAlphaColorRec.Indianred)) == 0xFFCD5C5C);
+                result = result && (((uint)(TAlphaColorRec.Indigo)) == 0xFF4B0082);
+                result = result && (((uint)(TAlphaColorRec.Ivory)) == 0xFFFFFFF0);
+                result = result && (((uint)(TAlphaColorRec.Khaki)) == 0xFFF0E68C);
             }
             catch
             {
@@ -1052,15 +1077,15 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (TAlphaColorRec.Lavender == 0xFFE6E6FA);
-                result = result && (TAlphaColorRec.Lavenderblush == 0xFFFFF0F5);
-                result = result && (TAlphaColorRec.Lawngreen == 0xFF7CFC00);
-                result = result && (TAlphaColorRec.Lemonchiffon == 0xFFFFFACD);
-                result = result && (TAlphaColorRec.Lightblue == 0xFFADD8E6);
-                result = result && (TAlphaColorRec.Lightcoral == 0xFFF08080);
-                result = result && (TAlphaColorRec.Lightcyan == 0xFFE0FFFF);
-                result = result && (TAlphaColorRec.Lightgoldenrodyellow == 0xFFFAFAD2);
-                result = result && (TAlphaColorRec.Lightgray == 0xFFD3D3D3);
+                result = (((uint)(TAlphaColorRec.Lavender)) == 0xFFE6E6FA);
+                result = result && (((uint)(TAlphaColorRec.Lavenderblush)) == 0xFFFFF0F5);
+                result = result && (((uint)(TAlphaColorRec.Lawngreen)) == 0xFF7CFC00);
+                result = result && (((uint)(TAlphaColorRec.Lemonchiffon)) == 0xFFFFFACD);
+                result = result && (((uint)(TAlphaColorRec.Lightblue)) == 0xFFADD8E6);
+                result = result && (((uint)(TAlphaColorRec.Lightcoral)) == 0xFFF08080);
+                result = result && (((uint)(TAlphaColorRec.Lightcyan)) == 0xFFE0FFFF);
+                result = result && (((uint)(TAlphaColorRec.Lightgoldenrodyellow)) == 0xFFFAFAD2);
+                result = result && (((uint)(TAlphaColorRec.Lightgray)) == 0xFFD3D3D3);
             }
             catch
             {
@@ -1074,15 +1099,15 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (TAlphaColorRec.Lightgreen == 0xFF90EE90);
-                result = result && (TAlphaColorRec.Lightgrey == 0xFFD3D3D3);
-                result = result && (TAlphaColorRec.Lightpink == 0xFFFFB6C1);
-                result = result && (TAlphaColorRec.Lightsalmon == 0xFFFFA07A);
-                result = result && (TAlphaColorRec.Lightseagreen == 0xFF20B2AA);
-                result = result && (TAlphaColorRec.Lightskyblue == 0xFF87CEFA);
-                result = result && (TAlphaColorRec.Lightslategray == 0xFF778899);
-                result = result && (TAlphaColorRec.Lightslategrey == 0xFF778899);
-                result = result && (TAlphaColorRec.Lightsteelblue == 0xFFB0C4DE);
+                result = (((uint)(TAlphaColorRec.Lightgreen)) == 0xFF90EE90);
+                result = result && (((uint)(TAlphaColorRec.Lightgrey)) == 0xFFD3D3D3);
+                result = result && (((uint)(TAlphaColorRec.Lightpink)) == 0xFFFFB6C1);
+                result = result && (((uint)(TAlphaColorRec.Lightsalmon)) == 0xFFFFA07A);
+                result = result && (((uint)(TAlphaColorRec.Lightseagreen)) == 0xFF20B2AA);
+                result = result && (((uint)(TAlphaColorRec.Lightskyblue)) == 0xFF87CEFA);
+                result = result && (((uint)(TAlphaColorRec.Lightslategray)) == 0xFF778899);
+                result = result && (((uint)(TAlphaColorRec.Lightslategrey)) == 0xFF778899);
+                result = result && (((uint)(TAlphaColorRec.Lightsteelblue)) == 0xFFB0C4DE);
             }
             catch
             {
@@ -1096,15 +1121,15 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (TAlphaColorRec.Lightyellow == 0xFFFFFFE0);
-                result = result && (TAlphaColorRec.Lime == 0xFF00FF00);
-                result = result && (TAlphaColorRec.Limegreen == 0xFF32CD32);
-                result = result && (TAlphaColorRec.Linen == 0xFFFAF0E6);
-                result = result && (TAlphaColorRec.Magenta == 0xFFFF00FF);
-                result = result && (TAlphaColorRec.Maroon == 0xFF800000);
-                result = result && (TAlphaColorRec.Mediumaquamarine == 0xFF66CDAA);
-                result = result && (TAlphaColorRec.Mediumblue == 0xFF0000CD);
-                result = result && (TAlphaColorRec.Mediumorchid == 0xFFBA55D3);
+                result = (((uint)(TAlphaColorRec.Lightyellow)) == 0xFFFFFFE0);
+                result = result && (((uint)(TAlphaColorRec.Lime)) == 0xFF00FF00);
+                result = result && (((uint)(TAlphaColorRec.Limegreen)) == 0xFF32CD32);
+                result = result && (((uint)(TAlphaColorRec.Linen)) == 0xFFFAF0E6);
+                result = result && (((uint)(TAlphaColorRec.Magenta)) == 0xFFFF00FF);
+                result = result && (((uint)(TAlphaColorRec.Maroon)) == 0xFF800000);
+                result = result && (((uint)(TAlphaColorRec.Mediumaquamarine)) == 0xFF66CDAA);
+                result = result && (((uint)(TAlphaColorRec.Mediumblue)) == 0xFF0000CD);
+                result = result && (((uint)(TAlphaColorRec.Mediumorchid)) == 0xFFBA55D3);
             }
             catch
             {
@@ -1118,15 +1143,15 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (TAlphaColorRec.Mediumpurple == 0xFF9370DB);
-                result = result && (TAlphaColorRec.Mediumseagreen == 0xFF3CB371);
-                result = result && (TAlphaColorRec.Mediumslateblue == 0xFF7B68EE);
-                result = result && (TAlphaColorRec.Mediumspringgreen == 0xFF00FA9A);
-                result = result && (TAlphaColorRec.Mediumturquoise == 0xFF48D1CC);
-                result = result && (TAlphaColorRec.Mediumvioletred == 0xFFC71585);
-                result = result && (TAlphaColorRec.Midnightblue == 0xFF191970);
-                result = result && (TAlphaColorRec.Mintcream == 0xFFF5FFFA);
-                result = result && (TAlphaColorRec.Mistyrose == 0xFFFFE4E1);
+                result = (((uint)(TAlphaColorRec.Mediumpurple)) == 0xFF9370DB);
+                result = result && (((uint)(TAlphaColorRec.Mediumseagreen)) == 0xFF3CB371);
+                result = result && (((uint)(TAlphaColorRec.Mediumslateblue)) == 0xFF7B68EE);
+                result = result && (((uint)(TAlphaColorRec.Mediumspringgreen)) == 0xFF00FA9A);
+                result = result && (((uint)(TAlphaColorRec.Mediumturquoise)) == 0xFF48D1CC);
+                result = result && (((uint)(TAlphaColorRec.Mediumvioletred)) == 0xFFC71585);
+                result = result && (((uint)(TAlphaColorRec.Midnightblue)) == 0xFF191970);
+                result = result && (((uint)(TAlphaColorRec.Mintcream)) == 0xFFF5FFFA);
+                result = result && (((uint)(TAlphaColorRec.Mistyrose)) == 0xFFFFE4E1);
             }
             catch
             {
@@ -1140,15 +1165,15 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (TAlphaColorRec.Moccasin == 0xFFFFE4B5);
-                result = result && (TAlphaColorRec.Navajowhite == 0xFFFFDEAD);
-                result = result && (TAlphaColorRec.Navy == 0xFF000080);
-                result = result && (TAlphaColorRec.Oldlace == 0xFFFDF5E6);
-                result = result && (TAlphaColorRec.Olive == 0xFF808000);
-                result = result && (TAlphaColorRec.Olivedrab == 0xFF6B8E23);
-                result = result && (TAlphaColorRec.Orange == 0xFFFFA500);
-                result = result && (TAlphaColorRec.Orangered == 0xFFFF4500);
-                result = result && (TAlphaColorRec.Orchid == 0xFFDA70D6);
+                result = (((uint)(TAlphaColorRec.Moccasin)) == 0xFFFFE4B5);
+                result = result && (((uint)(TAlphaColorRec.Navajowhite)) == 0xFFFFDEAD);
+                result = result && (((uint)(TAlphaColorRec.Navy)) == 0xFF000080);
+                result = result && (((uint)(TAlphaColorRec.Oldlace)) == 0xFFFDF5E6);
+                result = result && (((uint)(TAlphaColorRec.Olive)) == 0xFF808000);
+                result = result && (((uint)(TAlphaColorRec.Olivedrab)) == 0xFF6B8E23);
+                result = result && (((uint)(TAlphaColorRec.Orange)) == 0xFFFFA500);
+                result = result && (((uint)(TAlphaColorRec.Orangered)) == 0xFFFF4500);
+                result = result && (((uint)(TAlphaColorRec.Orchid)) == 0xFFDA70D6);
             }
             catch
             {
@@ -1162,15 +1187,15 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (TAlphaColorRec.Palegoldenrod == 0xFFEEE8AA);
-                result = result && (TAlphaColorRec.Palegreen == 0xFF98FB98);
-                result = result && (TAlphaColorRec.Paleturquoise == 0xFFAFEEEE);
-                result = result && (TAlphaColorRec.Palevioletred == 0xFFDB7093);
-                result = result && (TAlphaColorRec.Papayawhip == 0xFFFFEFD5);
-                result = result && (TAlphaColorRec.Peachpuff == 0xFFFFDAB9);
-                result = result && (TAlphaColorRec.Peru == 0xFFCD853F);
-                result = result && (TAlphaColorRec.Pink == 0xFFFFC0CB);
-                result = result && (TAlphaColorRec.Plum == 0xFFDDA0DD);
+                result = (((uint)(TAlphaColorRec.Palegoldenrod)) == 0xFFEEE8AA);
+                result = result && (((uint)(TAlphaColorRec.Palegreen)) == 0xFF98FB98);
+                result = result && (((uint)(TAlphaColorRec.Paleturquoise)) == 0xFFAFEEEE);
+                result = result && (((uint)(TAlphaColorRec.Palevioletred)) == 0xFFDB7093);
+                result = result && (((uint)(TAlphaColorRec.Papayawhip)) == 0xFFFFEFD5);
+                result = result && (((uint)(TAlphaColorRec.Peachpuff)) == 0xFFFFDAB9);
+                result = result && (((uint)(TAlphaColorRec.Peru)) == 0xFFCD853F);
+                result = result && (((uint)(TAlphaColorRec.Pink)) == 0xFFFFC0CB);
+                result = result && (((uint)(TAlphaColorRec.Plum)) == 0xFFDDA0DD);
             }
             catch
             {
@@ -1184,15 +1209,15 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (TAlphaColorRec.Powderblue == 0xFFB0E0E6);
-                result = result && (TAlphaColorRec.Purple == 0xFF800080);
-                result = result && (TAlphaColorRec.Red == 0xFFFF0000);
-                result = result && (TAlphaColorRec.Rosybrown == 0xFFBC8F8F);
-                result = result && (TAlphaColorRec.Royalblue == 0xFF4169E1);
-                result = result && (TAlphaColorRec.Saddlebrown == 0xFF8B4513);
-                result = result && (TAlphaColorRec.Salmon == 0xFFFA8072);
-                result = result && (TAlphaColorRec.Sandybrown == 0xFFF4A460);
-                result = result && (TAlphaColorRec.Seagreen == 0xFF2E8B57);
+                result = (((uint)(TAlphaColorRec.Powderblue)) == 0xFFB0E0E6);
+                result = result && (((uint)(TAlphaColorRec.Purple)) == 0xFF800080);
+                result = result && (((uint)(TAlphaColorRec.Red)) == 0xFFFF0000);
+                result = result && (((uint)(TAlphaColorRec.Rosybrown)) == 0xFFBC8F8F);
+                result = result && (((uint)(TAlphaColorRec.Royalblue)) == 0xFF4169E1);
+                result = result && (((uint)(TAlphaColorRec.Saddlebrown)) == 0xFF8B4513);
+                result = result && (((uint)(TAlphaColorRec.Salmon)) == 0xFFFA8072);
+                result = result && (((uint)(TAlphaColorRec.Sandybrown)) == 0xFFF4A460);
+                result = result && (((uint)(TAlphaColorRec.Seagreen)) == 0xFF2E8B57);
             }
             catch
             {
@@ -1206,15 +1231,15 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (TAlphaColorRec.Seashell == 0xFFFFF5EE);
-                result = result && (TAlphaColorRec.Sienna == 0xFFA0522D);
-                result = result && (TAlphaColorRec.Silver == 0xFFC0C0C0);
-                result = result && (TAlphaColorRec.Skyblue == 0xFF87CEEB);
-                result = result && (TAlphaColorRec.Slateblue == 0xFF6A5ACD);
-                result = result && (TAlphaColorRec.Slategray == 0xFF708090);
-                result = result && (TAlphaColorRec.Slategrey == 0xFF708090);
-                result = result && (TAlphaColorRec.Snow == 0xFFFFFAFA);
-                result = result && (TAlphaColorRec.Springgreen == 0xFF00FF7F);
+                result = (((uint)(TAlphaColorRec.Seashell)) == 0xFFFFF5EE);
+                result = result && (((uint)(TAlphaColorRec.Sienna)) == 0xFFA0522D);
+                result = result && (((uint)(TAlphaColorRec.Silver)) == 0xFFC0C0C0);
+                result = result && (((uint)(TAlphaColorRec.Skyblue)) == 0xFF87CEEB);
+                result = result && (((uint)(TAlphaColorRec.Slateblue)) == 0xFF6A5ACD);
+                result = result && (((uint)(TAlphaColorRec.Slategray)) == 0xFF708090);
+                result = result && (((uint)(TAlphaColorRec.Slategrey)) == 0xFF708090);
+                result = result && (((uint)(TAlphaColorRec.Snow)) == 0xFFFFFAFA);
+                result = result && (((uint)(TAlphaColorRec.Springgreen)) == 0xFF00FF7F);
             }
             catch
             {
@@ -1228,15 +1253,15 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (TAlphaColorRec.Steelblue == 0xFF4682B4);
-                result = result && (TAlphaColorRec.Tan == 0xFFD2B48C);
-                result = result && (TAlphaColorRec.Teal == 0xFF008080);
-                result = result && (TAlphaColorRec.Thistle == 0xFFD8BFD8);
-                result = result && (TAlphaColorRec.Tomato == 0xFFFF6347);
-                result = result && (TAlphaColorRec.Turquoise == 0xFF40E0D0);
-                result = result && (TAlphaColorRec.Violet == 0xFFEE82EE);
-                result = result && (TAlphaColorRec.Wheat == 0xFFF5DEB3);
-                result = result && (TAlphaColorRec.White == 0xFFFFFFFF);
+                result = (((uint)(TAlphaColorRec.Steelblue)) == 0xFF4682B4);
+                result = result && (((uint)(TAlphaColorRec.Tan)) == 0xFFD2B48C);
+                result = result && (((uint)(TAlphaColorRec.Teal)) == 0xFF008080);
+                result = result && (((uint)(TAlphaColorRec.Thistle)) == 0xFFD8BFD8);
+                result = result && (((uint)(TAlphaColorRec.Tomato)) == 0xFFFF6347);
+                result = result && (((uint)(TAlphaColorRec.Turquoise)) == 0xFF40E0D0);
+                result = result && (((uint)(TAlphaColorRec.Violet)) == 0xFFEE82EE);
+                result = result && (((uint)(TAlphaColorRec.Wheat)) == 0xFFF5DEB3);
+                result = result && (((uint)(TAlphaColorRec.White)) == 0xFFFFFFFF);
             }
             catch
             {
@@ -1250,9 +1275,9 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (TAlphaColorRec.Whitesmoke == 0xFFF5F5F5);
-                result = result && (TAlphaColorRec.Yellow == 0xFFFFFF00);
-                result = result && (TAlphaColorRec.Yellowgreen == 0xFF9ACD32);
+                result = (((uint)(TAlphaColorRec.Whitesmoke)) == 0xFFF5F5F5);
+                result = result && (((uint)(TAlphaColorRec.Yellow)) == 0xFFFFFF00);
+                result = result && (((uint)(TAlphaColorRec.Yellowgreen)) == 0xFF9ACD32);
             }
             catch
             {
@@ -1267,9 +1292,9 @@ namespace System_uitypes
             try
             {
                 result = ((int)DelphiTypeSize.Integer == (int)DelphiTypeSize.Integer);
-                result = result && (unchecked((uint)TColorRec.Red) == 0x000000FF);
-                result = result && (unchecked((uint)TColorRec.Green) == 0x00008000);
-                result = result && (unchecked((uint)TColorRec.Blue) == 0x00FF0000);
+                result = result && (unchecked((uint)(TColorRec.Red)) == 0x000000FF);
+                result = result && (unchecked((uint)(TColorRec.Green)) == 0x00008000);
+                result = result && (unchecked((uint)(TColorRec.Blue)) == 0x00FF0000);
             }
             catch
             {
@@ -1283,10 +1308,10 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (unchecked((uint)TColorRec.Lime) == 0x0000FF00);
-                result = result && (unchecked((uint)TColorRec.Yellow) == 0x0000FFFF);
-                result = result && (unchecked((uint)TColorRec.Aqua) == 0x00FFFF00);
-                result = result && (unchecked((uint)TColorRec.Fuchsia) == 0x00FF00FF);
+                result = (unchecked((uint)(TColorRec.Lime)) == 0x0000FF00);
+                result = result && (unchecked((uint)(TColorRec.Yellow)) == 0x0000FFFF);
+                result = result && (unchecked((uint)(TColorRec.Aqua)) == 0x00FFFF00);
+                result = result && (unchecked((uint)(TColorRec.Fuchsia)) == 0x00FF00FF);
             }
             catch
             {
@@ -1300,10 +1325,10 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (unchecked((uint)TColorRec.Black) == 0);
-                result = result && (unchecked((uint)TColorRec.White) == 0x00FFFFFF);
-                result = result && (unchecked((uint)TColorRec.Gray) == 0x00808080);
-                result = result && (unchecked((uint)TColorRec.Null) == 0);
+                result = (unchecked((uint)(TColorRec.Black)) == 0);
+                result = result && (unchecked((uint)(TColorRec.White)) == 0x00FFFFFF);
+                result = result && (unchecked((uint)(TColorRec.Gray)) == 0x00808080);
+                result = result && (unchecked((uint)(TColorRec.Null)) == 0);
             }
             catch
             {
@@ -1317,11 +1342,11 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (unchecked((uint)TColorRec.Orange) == 0x0000A5FF);
-                result = result && (unchecked((uint)TColorRec.Navy) == 0x00800000);
-                result = result && (unchecked((uint)TColorRec.Purple) == 0x00800080);
-                result = result && (unchecked((uint)TColorRec.Coral) == 0x00507FFF);
-                result = result && (unchecked((uint)TColorRec.Silver) == 0x00C0C0C0);
+                result = (unchecked((uint)(TColorRec.Orange)) == 0x0000A5FF);
+                result = result && (unchecked((uint)(TColorRec.Navy)) == 0x00800000);
+                result = result && (unchecked((uint)(TColorRec.Purple)) == 0x00800080);
+                result = result && (unchecked((uint)(TColorRec.Coral)) == 0x00507FFF);
+                result = result && (unchecked((uint)(TColorRec.Silver)) == 0x00C0C0C0);
             }
             catch
             {
@@ -1352,10 +1377,10 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (TColorRec.SystemColor == 0xFF000000);
-                result = result && (unchecked((uint)TColorRec.SysWindow) == 0xFF000005);
-                result = result && (unchecked((uint)TColorRec.SysHighlight) == 0xFF00000D);
-                result = result && (unchecked((uint)TColorRec.SysBtnFace) == 0xFF00000F);
+                result = (((int)(TColorRec.SystemColor)) == 0xFF000000);
+                result = result && (unchecked((uint)(TColorRec.SysWindow)) == 0xFF000005);
+                result = result && (unchecked((uint)(TColorRec.SysHighlight)) == 0xFF00000D);
+                result = result && (unchecked((uint)(TColorRec.SysBtnFace)) == 0xFF00000F);
             }
             catch
             {
@@ -1369,8 +1394,8 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (unchecked((uint)TColorRec.SysNone) == 0x1FFFFFFF);
-                result = result && (unchecked((uint)TColorRec.SysDefault) == 0x20000000);
+                result = (unchecked((uint)(TColorRec.SysNone)) == 0x1FFFFFFF);
+                result = result && (unchecked((uint)(TColorRec.SysDefault)) == 0x20000000);
                 result = result && (TColorRec.cWINDOW == 5);
                 result = result && (TColorRec.cHIGHLIGHT == 13);
                 result = result && (TColorRec.cBTNFACE == 15);
@@ -1388,7 +1413,7 @@ namespace System_uitypes
             TColorRec R = TColorRec.CreateRecord();
             try
             {
-                R.Color = 0x00112233;
+                R.Color = ((int)(0x00112233));
                 result = R.R == 0x33;
                 result = result && (R.G == 0x22);
                 result = result && (R.B == 0x11);
@@ -1407,12 +1432,12 @@ namespace System_uitypes
             TColorRec R = TColorRec.CreateRecord();
             try
             {
-                R.Color = 0;
+                R.Color = ((int)(0));
                 R.R = 0x11;
                 R.G = 0x22;
                 R.B = 0x33;
                 R.A = 0;
-                result = unchecked((uint)R.Color) == 0x00332211;
+                result = unchecked((uint)(R.Color)) == 0x00332211;
             }
             catch
             {
@@ -1427,9 +1452,9 @@ namespace System_uitypes
             TColorRec R = TColorRec.CreateRecord();
             try
             {
-                R.Color = 0x00112233;
+                R.Color = ((int)(0x00112233));
                 R.G = 0x99;
-                result = unchecked((uint)R.Color) == 0x00119933;
+                result = unchecked((uint)(R.Color)) == 0x00119933;
                 result = result && (R.R == 0x33);
                 result = result && (R.B == 0x11);
             }
@@ -1446,7 +1471,7 @@ namespace System_uitypes
             TColorRec R = TColorRec.CreateRecord();
             try
             {
-                R.Color = 0x12345678;
+                R.Color = ((int)(0x12345678));
                 result = R.HiWord == 0x5678;
                 result = result && (R.LoWord == 0x1234);
             }
@@ -1464,11 +1489,11 @@ namespace System_uitypes
             TColorRec B = TColorRec.CreateRecord();
             try
             {
-                A.Color = 0x00112233;
+                A.Color = ((int)(0x00112233));
                 B = A;
                 B.B = 0x77;
-                result = unchecked((uint)A.Color) == 0x00112233;
-                result = result && (unchecked((uint)B.Color) == 0x00772233);
+                result = unchecked((uint)(A.Color)) == 0x00112233;
+                result = result && (unchecked((uint)(B.Color)) == 0x00772233);
             }
             catch
             {
@@ -1506,13 +1531,13 @@ namespace System_uitypes
             {
                 TColorRec System_uitypes__6 = R.Value;
 
-                System_uitypes__6.Color = 0x00112233;
+                System_uitypes__6.Color = ((int)(0x00112233));
                 R.Value = System_uitypes__6;
                 P = R.AsPointer();
                 TColorRec System_uitypes__7 = P.Deref();
                 System_uitypes__7.R = 0xAA;
                 P.Assign(System_uitypes__7);
-                result = unchecked((uint)R.Value.Color) == 0x001122AA;
+                result = unchecked((uint)(R.Value.Color)) == 0x001122AA;
             }
             catch
             {
@@ -1526,10 +1551,10 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (unchecked((uint)TColorRec.Red) == 0x000000FF);
-                result = result && (TAlphaColorRec.Red == 0xFFFF0000);
-                result = result && (unchecked((uint)TColorRec.Blue) == 0x00FF0000);
-                result = result && (TAlphaColorRec.Blue == 0xFF0000FF);
+                result = (unchecked((uint)(TColorRec.Red)) == 0x000000FF);
+                result = result && (((uint)(TAlphaColorRec.Red)) == 0xFFFF0000);
+                result = result && (unchecked((uint)(TColorRec.Blue)) == 0x00FF0000);
+                result = result && (((uint)(TAlphaColorRec.Blue)) == 0xFF0000FF);
             }
             catch
             {
@@ -2042,9 +2067,9 @@ namespace System_uitypes
             byte C = 0;
             try
             {
-                C = unchecked((byte)204);
+                C = ((byte)(204));
                 result = (int)(C) == 204;
-                C = unchecked((byte)0);
+                C = ((byte)(0));
                 result = result && ((int)(C) == 0);
             }
             catch
@@ -2060,10 +2085,10 @@ namespace System_uitypes
             int N = 0;
             try
             {
-                N = -1;
-                result = N == -1;
-                N = 1234;
-                result = result && (N == 1234);
+                N = ((int)(-1));
+                result = ((int)(N)) == -1;
+                N = ((int)(1234));
+                result = result && (((int)(N)) == 1234);
             }
             catch
             {
@@ -2078,8 +2103,8 @@ namespace System_uitypes
             int N = 0;
             try
             {
-                N = 7;
-                result = N == 7;
+                N = ((int)(7));
+                result = ((int)(N)) == 7;
             }
             catch
             {
@@ -2093,11 +2118,11 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (crDefault == 0);
-                result = result && (crNone == -1);
-                result = result && (crArrow == -2);
-                result = result && (crCross == -3);
-                result = result && (crIBeam == -4);
+                result = (((int)(crDefault)) == 0);
+                result = result && (((int)(crNone)) == -1);
+                result = result && (((int)(crArrow)) == -2);
+                result = result && (((int)(crCross)) == -3);
+                result = result && (((int)(crIBeam)) == -4);
             }
             catch
             {
@@ -2111,11 +2136,11 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (crSizeNESW == -6);
-                result = result && (crSizeNS == -7);
-                result = result && (crSizeNWSE == -8);
-                result = result && (crSizeWE == -9);
-                result = result && (crUpArrow == -10);
+                result = (((int)(crSizeNESW)) == -6);
+                result = result && (((int)(crSizeNS)) == -7);
+                result = result && (((int)(crSizeNWSE)) == -8);
+                result = result && (((int)(crSizeWE)) == -9);
+                result = result && (((int)(crUpArrow)) == -10);
             }
             catch
             {
@@ -2129,10 +2154,10 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (crHourGlass == -11);
-                result = result && (crNoDrop == -13);
-                result = result && (crHandPoint == -21);
-                result = result && (crSizeAll == crSize);
+                result = (((int)(crHourGlass)) == -11);
+                result = result && (((int)(crNoDrop)) == -13);
+                result = result && (((int)(crHandPoint)) == -21);
+                result = result && (((int)(crSizeAll)) == ((int)(crSize)));
             }
             catch
             {

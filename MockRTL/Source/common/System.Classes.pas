@@ -1,16 +1,22 @@
 {
-  D2CSharp Runtime Library (RTL)
+  D2C Runtime Library (RTL)
 
-  This Delphi source file provides a declaration-oriented mock of selected
-  System.Classes functionality required by D2CSharp.
+  This Delphi source file provides a common mock interface
+  for the runtime libraries of the source code converters
+  developed by t2t-soft.
 
-  The file serves two purposes:
-  - it provides symbols and routine signatures used while translating Delphi
-    source code;
-  - it provides the basis for generating the corresponding C# mock file.
+  It serves as the basis for generating mock implementations
+  in various target languages. The generated files serve as
+  a starting point for manual completion of the corresponding
+  runtime libraries.
 
-  The routines below intentionally contain no RTL implementation. Functions
-  return simple default values and procedures have empty bodies.
+  Originally developed for the D2CSharp project.
+
+  This mock interface is based on publicly available API
+  documentation and independently developed declarations.
+
+  No proprietary Embarcadero RTL implementation source code
+  is included in this file.
 
   Copyright (c) 2026 Dr. Detlef Meyer-Eltz, t2t-soft
   SPDX-License-Identifier: Apache-2.0
@@ -27,7 +33,24 @@
   See the License for the specific language governing permissions and
   limitations under the License.
 
-  Part of the D2CSharp project by t2t-soft. See LICENSE and NOTICE.
+  Part of the shared runtime library infrastructure of t2t-soft.
+  See LICENSE and NOTICE.
+}
+
+{
+  Unit-specific notes:
+
+  This Delphi source file provides a declaration-oriented mock of selected
+  System.Classes functionality required for source code translation.
+
+  The file serves two purposes:
+  - it provides symbols and routine signatures used while translating Delphi
+    source code;
+  - it provides the basis for generating the corresponding mock files
+    in the supported target languages.
+
+  The routines below intentionally contain no RTL implementation. Functions
+  return simple default values and procedures have empty bodies.
 }
 
 unit System.Classes;
@@ -35,28 +58,38 @@ unit System.Classes;
 interface
 
 uses
-  System.SysUtils;
+  System.SysUtils, System.Types;
 
 const
   fmCreate = $FFFF;
   MaxListSize = $07FFFFFF;
 
 type
+  // Delphi Tokyo exposes the SysUtils exception under System.Classes.
+  EListError = System.SysUtils.EListError;
   EStringListError = class(Exception);
   THelpContext = -MaxInt..MaxInt;
   TSeekOrigin = (soBeginning, soCurrent, soEnd);
   TStreamOwnership = (soReference, soOwned);
 
-  TPersistent = class;
   TComponent = class;
   TStream = class;
   TStrings = class;
   TStringList = class;
   TList = class;
 
+  TPersistent = class(TObject)
+  protected
+    procedure AssignError(Source: TPersistent);
+    procedure AssignTo(Dest: TPersistent); virtual;
+  public
+    procedure Assign(Source: TPersistent); virtual;
+    function GetNamePath: string; virtual;
+  end;
+
   TInterfacedPersistent = class(TPersistent, IInterface)
   protected
-    function QueryInterface(const IID: TGUID; out Obj): HResult; virtual;
+    function QueryInterface(const IID: TGUID; out Obj): HResult; virtual; stdcall;
     function _AddRef: Integer; virtual;
     function _Release: Integer; virtual;
   end;
@@ -86,7 +119,6 @@ type
   TComponentEnumerator = class;
   TInterfaceList = class;
   TInterfaceListEnumerator = class;
-  TInterfacedPersistent = class;
   TOwnedCollection = class;
   TTextReader = class;
   TTextWriter = class;
@@ -124,7 +156,24 @@ type
     const Observer: IObserver) of object;
   TGetStrProc = procedure(const S: string) of object;
   TGetObjectProc = procedure(const S: string; AObject: TObject) of object;
+  TValueType = (vaNull, vaList, vaInt8, vaInt16, vaInt32, vaExtended, vaString, vaIdent,
+    vaFalse, vaTrue, vaBinary, vaSet, vaLString, vaNil, vaCollection, vaSingle,
+    vaCurrency, vaDate, vaWString, vaInt64, vaUTF8String, vaDouble);
+
   TReaderProc = procedure(Reader: TReader) of object;
+  TReaderError = procedure(Reader: TReader; const Message: string; var Handled: Boolean) of object;
+  TReferenceNameEvent = procedure(Reader: TReader; var Name: string) of object;
+  TFindComponentInstanceEvent = procedure(Reader: TReader; const Name: string;
+    var Instance: Pointer) of object;
+  TFindMethodEvent = procedure(Reader: TReader; const MethodName: string;
+    var Address: Pointer; var Error: Boolean) of object;
+  TFindMethodInstanceEvent = procedure(Reader: TReader; const MethodName: string;
+    var AMethod: TMethod; var Error: Boolean) of object;
+  TFindMethodNameEvent = procedure(Writer: TWriter; AMethod: TMethod;
+    var MethodName: string) of object;
+  TFindAncestorEvent = procedure(Writer: TWriter; Component: TComponent;
+    const Name: string; var Ancestor, RootAncestor: TComponent) of object;
+  TSetNameEvent = procedure(Reader: TReader; Component: TComponent; var Name: string) of object;
   TWriterProc = procedure(Writer: TWriter) of object;
   TStreamProc = procedure(Stream: TStream) of object;
   TGetChildProc = procedure(Child: TComponent) of object;
@@ -158,6 +207,12 @@ type
 
   TPersistentClass = class of TPersistent;
   TComponentClass = class of TComponent;
+  TFindComponentClassEvent = procedure(Reader: TReader; const ClassName: string;
+    var ComponentClass: TComponentClass) of object;
+  TCreateComponentEvent = procedure(Reader: TReader; ComponentClass: TComponentClass;
+    var Component: TComponent) of object;
+  TAncestorNotFoundEvent = procedure(Reader: TReader; const ComponentName: string;
+    ComponentClass: TPersistentClass; var Component: TComponent) of object;
   TCollectionItemClass = class of TCollectionItem;
 
   TComponentStateItem = (
@@ -194,7 +249,7 @@ type
   );
   TStringsDefined = set of TStringsDefinedItem;
 
-  TDuplicates = (dupIgnore, dupAccept, dupError);
+  TDuplicates = System.Types.TDuplicates;
 
   TListNotification = (lnAdded, lnExtracted, lnDeleted);
 
@@ -215,9 +270,23 @@ type
     toWString
   );
 
+  // Backing array type of TList.List (Delphi Tokyo).
+  TPointerList = array of Pointer;
+
+  TListEnumerator = class(TObject)
+  private
+    FList: TList;
+    FIndex: Integer;
+  public
+    function GetCurrent: Pointer;
+    constructor Create(AList: TList);
+    function MoveNext: Boolean;
+    property Current: Pointer read GetCurrent;
+  end;
+
   TList = class(TObject)
   private
-    FList: array of Pointer;
+    FList: TPointerList;
     FCount: Integer;
     FCapacity: Integer;
     function Get(Index: Integer): Pointer;
@@ -246,20 +315,10 @@ type
     procedure Sort(Compare: TListSortCompare);
     property Capacity: Integer read FCapacity write SetCapacity;
     property Count: Integer read FCount write SetCount;
+    property List: TPointerList read FList;
     property Items[Index: Integer]: Pointer read Get write Put; default;
   end;
 
-
-  TListEnumerator = class(TObject)
-  private
-    FList: TList;
-    FIndex: Integer;
-    function GetCurrent: Pointer;
-  public
-    constructor Create(AList: TList);
-    function MoveNext: Boolean;
-    property Current: Pointer read GetCurrent;
-  end;
 
   TBits = class(TObject)
   private
@@ -272,6 +331,18 @@ type
     property Bits[Index: Integer]: Boolean read GetBit write SetBit; default;
     property Size: Integer read FSize write SetSize;
   end;
+
+  TInterfaceListEnumerator = class(TObject)
+  private
+    FList: TInterfaceList;
+    FIndex: Integer;
+  public
+    function GetCurrent: IInterface;
+    constructor Create(AList: TInterfaceList);
+    function MoveNext: Boolean;
+    property Current: IInterface read GetCurrent;
+  end;
+
 
   TInterfaceList = class(TInterfacedObject, IInterfaceList, IInterfaceListEx)
   private
@@ -301,18 +372,6 @@ type
     property Count: Integer read GetCount;
     property Items[Index: Integer]: IInterface read GetItem write SetItem; default;
   end;
-
-  TInterfaceListEnumerator = class(TObject)
-  private
-    FList: TInterfaceList;
-    FIndex: Integer;
-    function GetCurrent: IInterface;
-  public
-    constructor Create(AList: TInterfaceList);
-    function MoveNext: Boolean;
-    property Current: IInterface read GetCurrent;
-  end;
-
 
   TObservers = class(TObject)
   private
@@ -354,15 +413,6 @@ type
       const ID: Integer): Boolean; static;
   end;
 
-  TPersistent = class(TObject)
-  protected
-    procedure AssignError(Source: TPersistent);
-    procedure AssignTo(Dest: TPersistent); virtual;
-  public
-    procedure Assign(Source: TPersistent); virtual;
-    function GetNamePath: string; virtual;
-  end;
-
   TCollection = class;
 
   TCollectionItem = class(TPersistent)
@@ -389,9 +439,9 @@ type
   private
     FItemClass: TCollectionItemClass;
     function GetCount: Integer;
+  protected
     function GetItem(Index: Integer): TCollectionItem;
     procedure SetItem(Index: Integer; Value: TCollectionItem);
-  protected
     function Add: TCollectionItem;
     procedure Added(var Item: TCollectionItem); virtual;
     procedure Deleting(Item: TCollectionItem); virtual;
@@ -835,9 +885,11 @@ type
     function GetEndOfStream: Boolean;
   public
     constructor Create(Stream: TStream); overload;
+    constructor Create(Stream: TStream; DetectBOM: Boolean); overload;
     constructor Create(Stream: TStream; Encoding: TEncoding;
       DetectBOM: Boolean = True; BufferSize: Integer = 1024); overload;
     constructor Create(const Filename: string); overload;
+    constructor Create(const Filename: string; DetectBOM: Boolean); overload;
     constructor Create(const Filename: string; Encoding: TEncoding;
       DetectBOM: Boolean = True; BufferSize: Integer = 1024); overload;
     destructor Destroy; override;
@@ -1006,6 +1058,7 @@ type
   TFiler = class(TObject)
   private
     FRoot: TComponent;
+    FIgnoreChildren: Boolean;
   protected
     procedure DefineProperty(const Name: string;
       ReadData: TReaderProc; WriteData: TWriterProc; HasData: Boolean); overload;
@@ -1016,9 +1069,23 @@ type
     procedure DefineProperties(Instance: TPersistent); virtual;
     procedure FlushBuffer; virtual;
     property Root: TComponent read FRoot write FRoot;
+    property IgnoreChildren: Boolean read FIgnoreChildren write FIgnoreChildren;
   end;
 
   TReader = class(TFiler)
+  private
+    FOnError: TReaderError;
+    FOnReferenceName: TReferenceNameEvent;
+    FOnFindComponentInstance: TFindComponentInstanceEvent;
+    FOnFindMethod: TFindMethodEvent;
+    FOnFindMethodInstance: TFindMethodInstanceEvent;
+    FOnSetName: TSetNameEvent;
+    FOnFindComponentClass: TFindComponentClassEvent;
+    FOnCreateComponent: TCreateComponentEvent;
+    FOnAncestorNotFound: TAncestorNotFoundEvent;
+    FOwner: TComponent;
+  protected
+    procedure ReferenceName(var Name: string); virtual;
   public
     constructor Create(Stream: TStream; BufSize: Integer);
     procedure BeginReferences;
@@ -1034,14 +1101,34 @@ type
     function ReadIdent: string;
     function ReadInteger: Longint;
     function ReadInt64: Int64;
+    function EndOfList: Boolean;
+    function NextValue: TValueType;
+    function ReadValue: TValueType;
+    procedure SkipValue;
     function ReadListBegin: Boolean;
     procedure ReadListEnd;
     function ReadRootComponent(Root: TComponent): TComponent;
     function ReadString: string;
     function ReadVariant: Variant;
+    property OnReferenceName: TReferenceNameEvent read FOnReferenceName write FOnReferenceName;
+    property OnFindComponentInstance: TFindComponentInstanceEvent read FOnFindComponentInstance
+      write FOnFindComponentInstance;
+    property OnError: TReaderError read FOnError write FOnError;
+    property OnFindMethod: TFindMethodEvent read FOnFindMethod write FOnFindMethod;
+    property OnFindMethodInstance: TFindMethodInstanceEvent read FOnFindMethodInstance
+      write FOnFindMethodInstance;
+    property OnSetName: TSetNameEvent read FOnSetName write FOnSetName;
+    property OnFindComponentClass: TFindComponentClassEvent read FOnFindComponentClass write FOnFindComponentClass;
+    property OnCreateComponent: TCreateComponentEvent read FOnCreateComponent write FOnCreateComponent;
+    property OnAncestorNotFound: TAncestorNotFoundEvent read FOnAncestorNotFound write FOnAncestorNotFound;
+    property Owner: TComponent read FOwner write FOwner;
   end;
 
   TWriter = class(TFiler)
+  private
+    FOnFindMethodName: TFindMethodNameEvent;
+    FOnFindAncestor: TFindAncestorEvent;
+    FRootAncestor: TComponent;
   public
     constructor Create(Stream: TStream; BufSize: Integer);
     procedure DefineProperties(Instance: TPersistent); override;
@@ -1057,6 +1144,10 @@ type
     procedure WriteListBegin;
     procedure WriteListEnd;
     procedure WriteRootComponent(Root: TComponent);
+    procedure WriteDescendent(const Root: TComponent; const AAncestor: TComponent);
+    property OnFindMethodName: TFindMethodNameEvent read FOnFindMethodName write FOnFindMethodName;
+    property OnFindAncestor: TFindAncestorEvent read FOnFindAncestor write FOnFindAncestor;
+    property RootAncestor: TComponent read FRootAncestor write FRootAncestor;
     procedure WriteString(const Value: string);
     procedure WriteVariant(const Value: Variant);
   end;
@@ -1092,7 +1183,6 @@ type
     procedure SetAncestor(Value: Boolean);
     procedure SetDesigning(Value: Boolean; SetChildren: Boolean = True);
     procedure SetParentComponent(Value: TComponent); virtual;
-    procedure SetSubComponent(IsSubComponent: Boolean);
     procedure Updating; virtual;
     procedure Updated; virtual;
     procedure ValidateContainer(AComponent: TComponent); dynamic;
@@ -1112,6 +1202,7 @@ type
     function GetParentComponent: TComponent; virtual;
     function HasParent: Boolean; virtual;
     procedure InsertComponent(AComponent: TComponent);
+    procedure SetSubComponent(IsSubComponent: Boolean);
     procedure RemoveComponent(AComponent: TComponent);
     property ComponentCount: Integer read GetComponentCount;
     property ComponentIndex: Integer read GetComponentIndex write SetComponentIndex;
@@ -1177,6 +1268,13 @@ type
   end;
 
 
+procedure RegisterClassAlias(AClass: TPersistentClass; const Alias: string);
+procedure UnRegisterClass(AClass: TPersistentClass);
+procedure RegisterClasses(const AClasses: array of TPersistentClass);
+procedure UnRegisterClasses(const AClasses: array of TPersistentClass);
+function GetClass(const AClassName: string): TPersistentClass;
+function HexToBin(Text: PWideChar; var Buffer; BufSize: Integer): Integer;
+procedure BinToHex(var Buffer; Text: PWideChar; BufSize: Integer);
 function StreamOriginalFormat: Word;
 function ObjectBinaryToText(Input, Output: TStream): Boolean;
 function ObjectTextToBinary(Input, Output: TStream): Boolean;
@@ -2495,6 +2593,10 @@ begin
   inherited Create;
 end;
 
+constructor TStreamReader.Create(Stream: TStream; DetectBOM: Boolean);
+begin
+end;
+
 constructor TStreamReader.Create(Stream: TStream; Encoding: TEncoding;
   DetectBOM: Boolean; BufferSize: Integer);
 begin
@@ -2504,6 +2606,10 @@ end;
 constructor TStreamReader.Create(const Filename: string);
 begin
   inherited Create;
+end;
+
+constructor TStreamReader.Create(const Filename: string; DetectBOM: Boolean);
+begin
 end;
 
 constructor TStreamReader.Create(const Filename: string; Encoding: TEncoding;
@@ -3155,6 +3261,10 @@ end;
 
 { TReader }
 
+procedure TReader.ReferenceName(var Name: string);
+begin
+end;
+
 constructor TReader.Create(Stream: TStream; BufSize: Integer);
 begin
   inherited Create(Stream, BufSize);
@@ -3220,9 +3330,28 @@ begin
   Result := 0;
 end;
 
+function TReader.EndOfList: Boolean;
+begin
+  Result := False;
+end;
+
 function TReader.ReadListBegin: Boolean;
 begin
   Result := False;
+end;
+
+function TReader.NextValue: TValueType;
+begin
+  Result := vaNull;
+end;
+
+function TReader.ReadValue: TValueType;
+begin
+  Result := vaNull;
+end;
+
+procedure TReader.SkipValue;
+begin
 end;
 
 procedure TReader.ReadListEnd;
@@ -3295,6 +3424,10 @@ begin
 end;
 
 procedure TWriter.WriteListEnd;
+begin
+end;
+
+procedure TWriter.WriteDescendent(const Root: TComponent; const AAncestor: TComponent);
 begin
 end;
 
@@ -3490,6 +3623,36 @@ begin
 end;
 
 procedure TComponent.RemoveComponent(AComponent: TComponent);
+begin
+end;
+
+procedure RegisterClassAlias(AClass: TPersistentClass; const Alias: string);
+begin
+end;
+
+procedure UnRegisterClass(AClass: TPersistentClass);
+begin
+end;
+
+procedure RegisterClasses(const AClasses: array of TPersistentClass);
+begin
+end;
+
+procedure UnRegisterClasses(const AClasses: array of TPersistentClass);
+begin
+end;
+
+function GetClass(const AClassName: string): TPersistentClass;
+begin
+  Result := nil;
+end;
+
+function HexToBin(Text: PWideChar; var Buffer; BufSize: Integer): Integer;
+begin
+  Result := 0;
+end;
+
+procedure BinToHex(var Buffer; Text: PWideChar; BufSize: Integer);
 begin
 end;
 

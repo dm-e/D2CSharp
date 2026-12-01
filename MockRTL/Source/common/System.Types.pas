@@ -1,16 +1,22 @@
 {
-  D2CSharp Runtime Library (RTL)
+  D2C Runtime Library (RTL)
 
-  This Delphi source file provides a declaration-oriented mock of selected
-  System.Types functionality required by D2CSharp.
+  This Delphi source file provides a common mock interface
+  for the runtime libraries of the source code converters
+  developed by t2t-soft.
 
-  The file serves two purposes:
-  - it provides symbols and routine signatures used while translating Delphi
-    source code;
-  - it provides the basis for generating the corresponding C# mock file.
+  It serves as the basis for generating mock implementations
+  in various target languages. The generated files serve as
+  a starting point for manual completion of the corresponding
+  runtime libraries.
 
-  The routines below intentionally contain no RTL implementation. Functions
-  return simple default values and procedures have empty bodies.
+  Originally developed for the D2CSharp project.
+
+  This mock interface is based on publicly available API
+  documentation and independently developed declarations.
+
+  No proprietary Embarcadero RTL implementation source code
+  is included in this file.
 
   Copyright (c) 2026 Dr. Detlef Meyer-Eltz, t2t-soft
   SPDX-License-Identifier: Apache-2.0
@@ -27,7 +33,24 @@
   See the License for the specific language governing permissions and
   limitations under the License.
 
-  Part of the D2CSharp project by t2t-soft. See LICENSE and NOTICE.
+  Part of the shared runtime library infrastructure of t2t-soft.
+  See LICENSE and NOTICE.
+}
+
+{
+  Unit-specific notes:
+
+  This Delphi source file provides a declaration-oriented mock of selected
+  System.Types functionality required for source code translation.
+
+  The file serves two purposes:
+  - it provides symbols and routine signatures used while translating Delphi
+    source code;
+  - it provides the basis for generating the corresponding mock files
+    in the supported target languages.
+
+  The routines below intentionally contain no RTL implementation. Functions
+  return simple default values and procedures have empty bodies.
 }
 
 unit System.Types;
@@ -53,6 +76,11 @@ const
   BOM_MSB_FIRST      = #$FFFE;
 
 type
+  { Layout of the native Windows COM point. }
+  POINTL = record
+    x, y: LongInt;
+  end;
+
   {
     Public Delphi comparison-result type.
 
@@ -71,6 +99,15 @@ type
     dupError
   );
 
+  { Result of a wait operation; required by TThreadedQueue<T>. }
+  TWaitResult = (
+    wrSignaled,
+    wrTimeout,
+    wrAbandoned,
+    wrError,
+    wrIOCompletion
+  );
+
   TEndian = (
     Little,
     Big
@@ -83,6 +120,7 @@ type
     srBottom
   );
 
+{$SCOPEDENUMS ON}
   THorzRectAlign = (
     Center,
     Left,
@@ -95,6 +133,7 @@ type
     Bottom
   );
 
+{$SCOPEDENUMS OFF}
   TPointFType = (
     ptInteger,
     ptFloat
@@ -336,43 +375,11 @@ type
   PRect = ^TRect;
   PRectF = ^TRectF;
 
-function TRectF.CenterPoint: TPointF;
-begin
-end;
-
-function TRectF.CenteredRect(const R: TRectF): TRectF;
-begin
-end;
-
-function TRectF.FitInto(const DesignatedArea: TRectF): TRectF;
-begin
-end;
-
-function TRectF.FitInto(
-  const DesignatedArea: TRectF;
-  var Ratio: Single
-): TRectF;
-begin
-end;
-
-function TRectF.PlaceInto(
-  const DesignatedArea: TRectF;
-  HorzAlign: THorzRectAlign;
-  VertAlign: TVertRectAlign
-): TRectF;
-begin
-end;
-
-function TRectF.SnapToPixel(
-  Scale: Single;
-  PlaceBetweenPixels: Boolean = True
-): TRectF;
-begin
-end;
-
 { Construction helpers }
 
 function Point(X, Y: FixedInt): TPoint;
+function TPointToPOINTL(const P: TPoint): POINTL;
+function POINTLToTPoint(const P: POINTL): TPoint;
 function SmallPoint(X, Y: Integer): TSmallPoint; overload;
 function SmallPoint(XY: LongWord): TSmallPoint; overload;
 function Rect(Left, Top, Right, Bottom: FixedInt): TRect;
@@ -888,10 +895,56 @@ procedure TRectF.Inflate(const DX, DY: Single);
 begin
 end;
 
+function TRectF.CenterPoint: TPointF;
+begin
+end;
+
+function TRectF.CenteredRect(const R: TRectF): TRectF;
+begin
+end;
+
+function TRectF.FitInto(const DesignatedArea: TRectF): TRectF;
+begin
+end;
+
+function TRectF.FitInto(
+  const DesignatedArea: TRectF;
+  var Ratio: Single
+): TRectF;
+begin
+end;
+
+function TRectF.PlaceInto(
+  const DesignatedArea: TRectF;
+  HorzAlign: THorzRectAlign;
+  VertAlign: TVertRectAlign
+): TRectF;
+begin
+end;
+
+function TRectF.SnapToPixel(
+  Scale: Single;
+  PlaceBetweenPixels: Boolean = True
+): TRectF;
+begin
+end;
+
 { Construction helpers }
 
 function Point(X, Y: FixedInt): TPoint;
 begin
+end;
+
+function TPointToPOINTL(const P: TPoint): POINTL;
+begin
+  Result.x := P.X;
+  Result.y := P.Y;
+end;
+
+function POINTLToTPoint(const P: POINTL): TPoint;
+begin
+  Result.X := P.x;
+  Result.Y := P.y;
 end;
 
 function SmallPoint(X, Y: Integer): TSmallPoint;

@@ -1,9 +1,22 @@
 {
-  D2CSharp Runtime Library (RTL)
+  D2C Runtime Library (RTL)
 
-  This Delphi source file provides the basis for generating C# mock
-  implementations with D2CSharp. The generated files serve as a
-  starting point for manual completion of the C# runtime library.
+  This Delphi source file provides a common mock interface
+  for the runtime libraries of the source code converters
+  developed by t2t-soft.
+
+  It serves as the basis for generating mock implementations
+  in various target languages. The generated files serve as
+  a starting point for manual completion of the corresponding
+  runtime libraries.
+
+  Originally developed for the D2CSharp project.
+
+  This mock interface is based on publicly available API
+  documentation and independently developed declarations.
+
+  No proprietary Embarcadero RTL implementation source code
+  is included in this file.
 
   Copyright (c) 2026 Dr. Detlef Meyer-Eltz, t2t-soft
   SPDX-License-Identifier: Apache-2.0
@@ -20,7 +33,8 @@
   See the License for the specific language governing permissions and
   limitations under the License.
 
-  Part of the D2CSharp project by t2t-soft. See LICENSE and NOTICE.
+  Part of the shared runtime library infrastructure of t2t-soft.
+  See LICENSE and NOTICE.
 }
 
 unit System;
@@ -78,11 +92,17 @@ type
   PAnsiChar = ^AnsiChar;
   PWideChar = ^WideChar;
 
-  string = type UnicodeString;
-  UnicodeString = type string;
-  AnsiString = type string;
-  WideString = type string;
+  String = type UnicodeString;
+  {$NODEFINE String}
+  UnicodeString = type String;
+  AnsiString = type String;
+  WideString = type String;
   RawByteString = type AnsiString;
+  UTF8String = type AnsiString(65001);
+
+  { Unicode code points and null-terminated UCS-4 strings. }
+  UCS4Char = Cardinal;
+  UCS4String = array of UCS4Char;
 
   Single = type Real;
   Double = type Real;
@@ -184,6 +204,30 @@ type
   IUnknown = IInterface;
 
   TObject = class;
+
+  IEnumerator = interface(IInterface)
+    function GetCurrent: TObject;
+    function MoveNext: Boolean;
+    procedure Reset;
+    property Current: TObject read GetCurrent;
+  end;
+
+  IEnumerable = interface(IInterface)
+    function GetEnumerator: IEnumerator;
+  end;
+
+  // The free C++ RTL implements these as plain, non-reference-counted interfaces.
+  IEnumerator<T> = interface
+    function GetCurrent: T;
+    function MoveNext: Boolean;
+    procedure Reset;
+    property Current: T read GetCurrent;
+  end;
+
+  IEnumerable<T> = interface
+    function GetEnumerator: IEnumerator<T>;
+  end;
+
   TClass = class of TObject;
   TMetaClass = class;
 
@@ -216,7 +260,28 @@ type
     function CreateInstance: TObject;
   end;
 
+  { Public synchronization API modeled for D2CSharp.
+    Native monitor storage and algorithms are intentionally not modeled.
+    See https://docwiki.embarcadero.com/Libraries/Florence/en/System.TMonitor }
+  TMonitor = record
+  private
+    class var FDefaultSpinCount: Integer;
+    class procedure SetDefaultSpinCount(AValue: Integer); static;
+  public
+    class procedure SetSpinCount(const AObject: TObject; ASpinCount: Integer); static;
+    class procedure Enter(const AObject: TObject); overload; static;
+    class function Enter(const AObject: TObject; Timeout: Cardinal): Boolean; overload; static;
+    class procedure Exit(const AObject: TObject); static;
+    class function TryEnter(const AObject: TObject): Boolean; static;
+    class function Wait(const AObject: TObject; Timeout: Cardinal): Boolean; overload; static;
+    class function Wait(const AObject, ALock: TObject; Timeout: Cardinal): Boolean; overload; static;
+    class procedure Pulse(const AObject: TObject); static;
+    class procedure PulseAll(const AObject: TObject); static;
+    class property DefaultSpinCount: Integer read FDefaultSpinCount write SetDefaultSpinCount;
+  end;
+
   TObject = class
+  { Monitor identity is supplied by the managed runtime; no native field. }
   protected
     procedure CheckDisposed; deprecated;
     function GetDisposed: Boolean;
@@ -289,6 +354,9 @@ type
     function _AddRef: Integer; virtual;
     function _Release: Integer; virtual;
 {$ENDIF}
+    procedure AfterConstruction; override;
+    procedure BeforeDestruction; override;
+    class function NewInstance: TObject; override;
     property RefCount: Integer read FRefCount;
   end;
 
@@ -336,6 +404,35 @@ const
   fmOutput = 55218;             { $D7B2 }
   fmInOut  = 55219;             { $D7B3 }
 
+  { Variant type codes shared by System and System.Variants. }
+  varEmpty    = $0000;
+  varNull     = $0001;
+  varSmallint = $0002;
+  varInteger  = $0003;
+  varSingle   = $0004;
+  varDouble   = $0005;
+  varCurrency = $0006;
+  varDate     = $0007;
+  varOleStr   = $0008;
+  varDispatch = $0009;
+  varError    = $000A;
+  varBoolean  = $000B;
+  varVariant  = $000C;
+  varUnknown  = $000D;
+  varShortInt = $0010;
+  varByte     = $0011;
+  varWord     = $0012;
+  varLongWord = $0013;
+  varInt64    = $0014;
+  varUInt64   = $0015;
+  varStrArg   = $0048;
+  varString   = $0100;
+  varAny      = $0101;
+  varUString  = $0102;
+  varTypeMask = $0FFF;
+  varArray    = $2000;
+  varByRef    = $4000;
+
   Nil = Pointer(0);
 
 var
@@ -369,8 +466,14 @@ function Trunc(X: Single): Int64; overload;
 function Trunc(X: Double): Int64; overload;
 function Trunc(X: Extended): Int64; overload;
 
+function UpCase(Value: AnsiChar): AnsiChar; overload;
+function UpCase(Value: WideChar): WideChar; overload;
 function Odd(X: Integer): Boolean; overload;
 function Odd(X: Int64): Boolean; overload;
+
+{ Pseudo-random number generation }
+function Random: Extended; overload;
+function Random(const ARange: Integer): Integer; overload;
 
 const
   Pi = 3.1415926535897932385;
@@ -442,6 +545,7 @@ procedure FillChar(var X; Count: NativeInt; Value: Char); overload;
 procedure FillChar(var X; Count: NativeInt; Value: Integer); overload;
 
 procedure Move(const Source; var Dest; Count: NativeInt);
+procedure MoveChars(const Source; var Dest; Count: Integer);
 
 procedure Initialize(var V);
 procedure Finalize(var V);
@@ -458,6 +562,16 @@ function FreeMem(P: Pointer; Size: NativeInt): Integer; overload;
 procedure ReallocMem(var P: Pointer; Size: NativeInt);
 
 procedure MemoryBarrier;
+
+{ Object synchronization intrinsics }
+
+function MonitorEnter(const AObject: TObject; Timeout: Cardinal = $FFFFFFFF): Boolean;
+procedure MonitorExit(const AObject: TObject);
+function MonitorTryEnter(const AObject: TObject): Boolean;
+function MonitorWait(const AObject: TObject; Timeout: Cardinal): Boolean; overload;
+function MonitorWait(const AObject, ALock: TObject; Timeout: Cardinal): Boolean; overload;
+procedure MonitorPulse(const AObject: TObject);
+procedure MonitorPulseAll(const AObject: TObject);
 
 { Atomic intrinsics }
 
@@ -511,6 +625,30 @@ procedure SetString(var S: string; Buffer: PChar; Len: Integer); overload;
 procedure SetString(var S: string; const Buffer: array of Char; Len: Integer); overload;
 procedure SetString(var S: AnsiString; Buffer: PAnsiChar; Len: Integer); overload;
 procedure SetString(var S: UnicodeString; Buffer: PWideChar; Len: Integer); overload;
+
+{ Wide-character string conversion }
+function StringToWideChar(const Source: UnicodeString;
+  Dest: PWideChar; DestSize: Integer): PWideChar;
+function WideCharToString(Source: PWideChar): UnicodeString;
+function WideCharLenToString(Source: PWideChar;
+  SourceLen: Integer): UnicodeString;
+
+{ UTF-8 and UCS-4 conversion routines }
+function AnsiToUtf8(const S: string): RawByteString;
+
+function UTF8ToString(const S: RawByteString): string; overload;
+function UTF8ToString(const S: ShortString): string; overload;
+function UTF8ToString(const S: PAnsiChar): string; overload;
+function UTF8ToString(const S: array of AnsiChar): string; overload;
+function UTF8ToString(const S: array of Byte): string; overload;
+
+function UnicodeStringToUCS4String(const S: UnicodeString): UCS4String;
+function UCS4StringToWideString(const S: UCS4String): WideString;
+
+function UnicodeToUtf8(Dest: PAnsiChar; Source: PWideChar;
+  MaxBytes: Integer): Integer; overload;
+function UnicodeToUtf8(Dest: PAnsiChar; MaxDestBytes: Cardinal;
+  Source: PWideChar; SourceChars: Cardinal): Cardinal; overload;
 
 function Slice<T>(const A: array of T; Count: Integer): TArray<T>;
 
@@ -757,6 +895,48 @@ function TMetaClass.CreateInstance: TObject;
 begin
 end;
 
+{ TMonitor }
+
+class procedure TMonitor.SetDefaultSpinCount(AValue: Integer);
+begin
+end;
+
+class procedure TMonitor.SetSpinCount(const AObject: TObject; ASpinCount: Integer);
+begin
+end;
+
+class procedure TMonitor.Enter(const AObject: TObject);
+begin
+end;
+
+class function TMonitor.Enter(const AObject: TObject; Timeout: Cardinal): Boolean;
+begin
+end;
+
+class procedure TMonitor.Exit(const AObject: TObject);
+begin
+end;
+
+class function TMonitor.TryEnter(const AObject: TObject): Boolean;
+begin
+end;
+
+class function TMonitor.Wait(const AObject: TObject; Timeout: Cardinal): Boolean;
+begin
+end;
+
+class function TMonitor.Wait(const AObject, ALock: TObject; Timeout: Cardinal): Boolean;
+begin
+end;
+
+class procedure TMonitor.Pulse(const AObject: TObject);
+begin
+end;
+
+class procedure TMonitor.PulseAll(const AObject: TObject);
+begin
+end;
+
 { TObject }
 
 procedure TObject.CheckDisposed;
@@ -911,6 +1091,19 @@ begin
 end;
 {$ENDIF}
 
+procedure TInterfacedObject.AfterConstruction;
+begin
+end;
+
+procedure TInterfacedObject.BeforeDestruction;
+begin
+end;
+
+class function TInterfacedObject.NewInstance: TObject;
+begin
+  Result := nil;
+end;
+
 { Numeric intrinsics }
 
 function Abs(X: Integer): Integer;
@@ -977,12 +1170,36 @@ function Trunc(X: Extended): Int64;
 begin
 end;
 
+function UpCase(Value: AnsiChar): AnsiChar;
+begin
+  Result := Value;
+  if (Value >= 'a') and (Value <= 'z') then
+    Result := AnsiChar(Ord(Value) - Ord('a') + Ord('A'));
+end;
+
+function UpCase(Value: WideChar): WideChar;
+begin
+  Result := Value;
+  if (Value >= 'a') and (Value <= 'z') then
+    Result := WideChar(Ord(Value) - Ord('a') + Ord('A'));
+end;
+
 function Odd(X: Integer): Boolean;
 begin
 end;
 
 function Odd(X: Int64): Boolean;
 begin
+end;
+
+function Random: Extended;
+begin
+  Result := 0;
+end;
+
+function Random(const ARange: Integer): Integer;
+begin
+  Result := 0;
 end;
 
 function Sin(X: Extended): Extended;
@@ -1161,6 +1378,10 @@ procedure Move(const Source; var Dest; Count: NativeInt);
 begin
 end;
 
+procedure MoveChars(const Source; var Dest; Count: Integer);
+begin
+end;
+
 procedure Initialize(var V);
 begin
 end;
@@ -1198,6 +1419,36 @@ begin
 end;
 
 procedure MemoryBarrier;
+begin
+end;
+
+{ Object synchronization intrinsics }
+
+function MonitorEnter(const AObject: TObject; Timeout: Cardinal): Boolean;
+begin
+end;
+
+procedure MonitorExit(const AObject: TObject);
+begin
+end;
+
+function MonitorTryEnter(const AObject: TObject): Boolean;
+begin
+end;
+
+function MonitorWait(const AObject: TObject; Timeout: Cardinal): Boolean;
+begin
+end;
+
+function MonitorWait(const AObject, ALock: TObject; Timeout: Cardinal): Boolean;
+begin
+end;
+
+procedure MonitorPulse(const AObject: TObject);
+begin
+end;
+
+procedure MonitorPulseAll(const AObject: TObject);
 begin
 end;
 
@@ -1349,6 +1600,76 @@ end;
 
 procedure SetString(var S: UnicodeString; Buffer: PWideChar; Len: Integer);
 begin
+end;
+
+function StringToWideChar(const Source: UnicodeString;
+  Dest: PWideChar; DestSize: Integer): PWideChar;
+begin
+  Result := Dest;
+end;
+
+function WideCharToString(Source: PWideChar): UnicodeString;
+begin
+  Result := '';
+end;
+
+function WideCharLenToString(Source: PWideChar;
+  SourceLen: Integer): UnicodeString;
+begin
+  Result := '';
+end;
+
+{ UTF-8 and UCS-4 conversion routines }
+function AnsiToUtf8(const S: string): RawByteString;
+begin
+  Result := '';
+end;
+
+function UTF8ToString(const S: RawByteString): string;
+begin
+  Result := '';
+end;
+
+function UTF8ToString(const S: ShortString): string;
+begin
+  Result := '';
+end;
+
+function UTF8ToString(const S: PAnsiChar): string;
+begin
+  Result := '';
+end;
+
+function UTF8ToString(const S: array of AnsiChar): string;
+begin
+  Result := '';
+end;
+
+function UTF8ToString(const S: array of Byte): string;
+begin
+  Result := '';
+end;
+
+function UnicodeStringToUCS4String(const S: UnicodeString): UCS4String;
+begin
+  Result := nil;
+end;
+
+function UCS4StringToWideString(const S: UCS4String): WideString;
+begin
+  Result := '';
+end;
+
+function UnicodeToUtf8(Dest: PAnsiChar; Source: PWideChar;
+  MaxBytes: Integer): Integer;
+begin
+  Result := 0;
+end;
+
+function UnicodeToUtf8(Dest: PAnsiChar; MaxDestBytes: Cardinal;
+  Source: PWideChar; SourceChars: Cardinal): Cardinal;
+begin
+  Result := 0;
 end;
 
 function Slice<T>(const A: array of T; Count: Integer): TArray<T>;

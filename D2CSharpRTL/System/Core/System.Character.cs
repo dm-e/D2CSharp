@@ -11,13 +11,18 @@ namespace Character
 {
 
 /*
-  D2CSharp Runtime Library (RTL)
+  D2C Runtime Library (RTL)
 
-  This Delphi source file provides a declaration-oriented mock of selected
-  System.Character functionality required by D2CSharp.
+  This C# source file is a runtime counterpart of the shared Delphi
+  mock interfaces used by the source code converters developed by t2t-soft.
+  The shared interfaces serve as the basis for generating mock implementations
+  in various target languages. This file targets C# and may contain manually
+  completed runtime functionality.
 
-  The file provides the C# runtime implementation corresponding to the
-  declaration-oriented System.Character MockRTL unit.
+  The shared mock interfaces were originally developed for D2CSharp.
+  They are based on publicly available API documentation and independently
+  developed declarations, rather than proprietary Embarcadero RTL
+  implementation source code.
 
   Copyright (c) 2026 Dr. Detlef Meyer-Eltz, t2t-soft
   SPDX-License-Identifier: Apache-2.0
@@ -34,7 +39,12 @@ namespace Character
   See the License for the specific language governing permissions and
   limitations under the License.
 
-  Part of the D2CSharp project by t2t-soft. See LICENSE and NOTICE.
+  Part of the shared runtime library infrastructure of t2t-soft.
+  See LICENSE and NOTICE.
+
+  Unit-specific notes:
+
+  Provides the C# runtime implementation corresponding to the System.Character mock unit.
 */
 
 public class CharacterInterface

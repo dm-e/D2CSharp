@@ -11,18 +11,24 @@ namespace Sysutils
 {
 
 /*
-  D2CSharp Runtime Library (RTL)
+  D2C Runtime Library (RTL)
 
-  This Delphi source file provides a declaration-oriented mock of selected
-  System.SysUtils functionality required by D2CSharp.
+  This Delphi source file provides a common mock interface
+  for the runtime libraries of the source code converters
+  developed by t2t-soft.
 
-  The file serves two purposes:
-  - it provides symbols and routine signatures used while translating Delphi
-    source code;
-  - it provides the basis for generating the corresponding C# mock file.
+  It serves as the basis for generating mock implementations
+  in various target languages. The generated files serve as
+  a starting point for manual completion of the corresponding
+  runtime libraries.
 
-  The routines below intentionally contain no RTL implementation.  Functions
-  return simple default values and procedures have empty bodies.
+  Originally developed for the D2CSharp project.
+
+  This mock interface is based on publicly available API
+  documentation and independently developed declarations.
+
+  No proprietary Embarcadero RTL implementation source code
+  is included in this file.
 
   Copyright (c) 2026 Dr. Detlef Meyer-Eltz, t2t-soft
   SPDX-License-Identifier: Apache-2.0
@@ -39,7 +45,24 @@ namespace Sysutils
   See the License for the specific language governing permissions and
   limitations under the License.
 
-  Part of the D2CSharp project by t2t-soft. See LICENSE and NOTICE.
+  Part of the shared runtime library infrastructure of t2t-soft.
+  See LICENSE and NOTICE.
+*/
+
+/*
+  Unit-specific notes:
+
+  This Delphi source file provides a declaration-oriented mock of selected
+  System.SysUtils functionality required for source code translation.
+
+  The file serves two purposes:
+  - it provides symbols and routine signatures used while translating Delphi
+    source code;
+  - it provides the basis for generating the corresponding mock files
+    in the supported target languages.
+
+  The routines below intentionally contain no RTL implementation.  Functions
+  return simple default values and procedures have empty bodies.
 */
 
 
@@ -1585,9 +1608,533 @@ public class SysutilsInterface
 		}
 	}	
 
-	public class TStringBuilder : TObject
+	[StructLayout(LayoutKind.Sequential, Pack = 1)]
+	public struct WordRec
+	{
+		public byte Lo;
+		public byte Hi;
+		public static WordRec CreateRecord(){return new WordRec();}
+	}	
+
+	[StructLayout(LayoutKind.Sequential, Pack = 1)]
+	public struct LongRec
+	{
+		public ushort Lo;
+		public ushort Hi;
+		public static LongRec CreateRecord(){return new LongRec();}
+	}	
+
+	[StructLayout(LayoutKind.Sequential, Pack = 1)]
+	public struct Int64Rec
+	{
+		public uint Lo;
+		public uint Hi;
+		public static Int64Rec CreateRecord(){return new Int64Rec();}
+	}	
+
+	public struct TOSVersion
+	{
+		public enum TArchitecture : byte {arIntelX86,
+                    arIntelX64,
+                    arARM32,
+                    arARM64 };
+		public enum TPlatform : byte {pfWindows,
+                pfMacOS,
+                pfiOS,
+                pfAndroid,
+                pfWinRT,
+                pfLinux };
+
+
+
+/* TOSVersion */
+		private static System.Sysutils.SysutilsInterface.TArchitecture GetArchitecture()
+		{
+			System.Sysutils.SysutilsInterface.TArchitecture result = TArchitecture.arIntelX86;
+			result = TArchitecture.arIntelX86;
+			return result;
+		}
+		private static int GetBuild()
+		{
+			int result = 0;
+			result = 0;
+			return result;
+		}
+		private static int GetMajor()
+		{
+			int result = 0;
+			result = 0;
+			return result;
+		}
+		private static int GetMinor()
+		{
+			int result = 0;
+			result = 0;
+			return result;
+		}
+		private static string GetName()
+		{
+			string result = string.Empty;
+			result = "";
+			return result;
+		}
+		private static System.Sysutils.SysutilsInterface.TPlatform GetPlatform()
+		{
+			System.Sysutils.SysutilsInterface.TPlatform result = TPlatform.pfWindows;
+			result = TPlatform.pfWindows;
+			return result;
+		}
+		private static int GetServicePackMajor()
+		{
+			int result = 0;
+			result = 0;
+			return result;
+		}
+		private static int GetServicePackMinor()
+		{
+			int result = 0;
+			result = 0;
+			return result;
+		}
+		public static bool Check(int AMajor)
+		{
+			bool result = false;
+			result = false;
+			return result;
+		}
+		public static bool Check(int AMajor, int AMinor)
+		{
+			bool result = false;
+			result = false;
+			return result;
+		}
+		public static bool Check(int AMajor, int AMinor, int AServicePackMajor)
+		{
+			bool result = false;
+			result = false;
+			return result;
+		}
+		public static string ToString()
+		{
+			string result = string.Empty;
+			result = "";
+			return result;
+		}
+		/*property Architecture : TArchitecture read GetArchitecture;*/
+		public static TArchitecture Architecture
+		{
+			get
+			{
+				return GetArchitecture();
+			}
+		}
+		/*property Build : int read GetBuild;*/
+		public static int Build
+		{
+			get
+			{
+				return GetBuild();
+			}
+		}
+		/*property Major : int read GetMajor;*/
+		public static int Major
+		{
+			get
+			{
+				return GetMajor();
+			}
+		}
+		/*property Minor : int read GetMinor;*/
+		public static int Minor
+		{
+			get
+			{
+				return GetMinor();
+			}
+		}
+		/*property Name : string read GetName;*/
+		public static string Name
+		{
+			get
+			{
+				return GetName();
+			}
+		}
+		/*property Platform : TPlatform read GetPlatform;*/
+		public static TPlatform Platform
+		{
+			get
+			{
+				return GetPlatform();
+			}
+		}
+		/*property ServicePackMajor : int read GetServicePackMajor;*/
+		public static int ServicePackMajor
+		{
+			get
+			{
+				return GetServicePackMajor();
+			}
+		}
+		/*property ServicePackMinor : int read GetServicePackMinor;*/
+		public static int ServicePackMinor
+		{
+			get
+			{
+				return GetServicePackMinor();
+			}
+		}
+		public static TOSVersion CreateRecord(){return new TOSVersion();}
+	}	
+
+	public class TEncoding : TObject
+	{
+		private int GetCodePage()
+		{
+			int result = 0;
+			result = 0;
+			return result;
+		}
+		private string GetEncodingName()
+		{
+			string result = string.Empty;
+			result = "";
+			return result;
+		}
+		private bool GetIsSingleByte()
+		{
+			bool result = false;
+			result = false;
+			return result;
+		}
+		private string GetMIMEName()
+		{
+			string result = string.Empty;
+			result = "";
+			return result;
+		}
+		private static TEncoding GetANSI()
+		{
+			TEncoding result = default;
+			result = default;
+			return result;
+		}
+		private static TEncoding GetASCII()
+		{
+			TEncoding result = default;
+			result = default;
+			return result;
+		}
+		private static TEncoding GetBigEndianUnicode()
+		{
+			TEncoding result = default;
+			result = default;
+			return result;
+		}
+		private static TEncoding GetDefault()
+		{
+			TEncoding result = default;
+			result = default;
+			return result;
+		}
+		private static TEncoding GetUnicode()
+		{
+			TEncoding result = default;
+			result = default;
+			return result;
+		}
+		private static TEncoding GetUTF7()
+		{
+			TEncoding result = default;
+			result = default;
+			return result;
+		}
+		private static TEncoding GetUTF8()
+		{
+			TEncoding result = default;
+			result = default;
+			return result;
+		}
+
+/* TEncoding */
+		public TEncoding()
+		{
+			;
+		}
+		public static byte[] Convert(TEncoding Source, TEncoding Destination, byte[] Bytes)
+		{
+			byte[] result = null;
+			result = default;
+			return result;
+		}
+		public static byte[] Convert(TEncoding Source, TEncoding Destination, byte[] Bytes, int StartIndex, int Count)
+		{
+			byte[] result = null;
+			result = default;
+			return result;
+		}
+		public static void FreeEncodings()
+		{
+		}
+		public static int GetBufferEncoding(byte[] Buffer, ref TEncoding AEncoding)
+		{
+			int result = 0;
+			result = 0;
+			return result;
+		}
+		public static int GetBufferEncoding(byte[] Buffer, ref TEncoding AEncoding, TEncoding ADefaultEncoding)
+		{
+			int result = 0;
+			result = 0;
+			return result;
+		}
+		public static TEncoding GetEncoding(int CodePage)
+		{
+			TEncoding result = default;
+			result = default;
+			return result;
+		}
+		public static TEncoding GetEncoding(string EncodingName)
+		{
+			TEncoding result = default;
+			result = default;
+			return result;
+		}
+		public virtual TEncoding Clone()
+		{
+			TEncoding result = default;
+			result = default;
+			return result;
+		}
+		public virtual int GetByteCount(char[] Chars)
+		{
+			int result = 0;
+			result = 0;
+			return result;
+		}
+		public virtual int GetByteCount(char[] Chars, int CharIndex, int CharCount)
+		{
+			int result = 0;
+			result = 0;
+			return result;
+		}
+		public virtual int GetByteCount(string S)
+		{
+			int result = 0;
+			result = 0;
+			return result;
+		}
+		public virtual byte[] GetBytes(char[] Chars)
+		{
+			byte[] result = null;
+			result = default;
+			return result;
+		}
+		public virtual byte[] GetBytes(char[] Chars, int CharIndex, int CharCount)
+		{
+			byte[] result = null;
+			result = default;
+			return result;
+		}
+		public virtual byte[] GetBytes(string S)
+		{
+			byte[] result = null;
+			result = default;
+			return result;
+		}
+		public virtual int GetCharCount(byte[] Bytes)
+		{
+			int result = 0;
+			result = 0;
+			return result;
+		}
+		public virtual int GetCharCount(byte[] Bytes, int ByteIndex, int ByteCount)
+		{
+			int result = 0;
+			result = 0;
+			return result;
+		}
+		public virtual char[] GetChars(byte[] Bytes)
+		{
+			char[] result = null;
+			result = default;
+			return result;
+		}
+		public virtual char[] GetChars(byte[] Bytes, int ByteIndex, int ByteCount)
+		{
+			char[] result = null;
+			result = default;
+			return result;
+		}
+		public virtual int GetMaxByteCount(int CharCount)
+		{
+			int result = 0;
+			result = 0;
+			return result;
+		}
+		public virtual int GetMaxCharCount(int ByteCount)
+		{
+			int result = 0;
+			result = 0;
+			return result;
+		}
+		public virtual byte[] GetPreamble()
+		{
+			byte[] result = null;
+			result = default;
+			return result;
+		}
+		public virtual string GetString(byte[] Bytes)
+		{
+			string result = string.Empty;
+			result = "";
+			return result;
+		}
+		public virtual string GetString(byte[] Bytes, int ByteIndex, int ByteCount)
+		{
+			string result = string.Empty;
+			result = "";
+			return result;
+		}
+		public virtual bool IsBufferValid(byte[] Buffer)
+		{
+			bool result = false;
+			result = false;
+			return result;
+		}
+		public bool IsStandardEncoding()
+		{
+			bool result = false;
+			result = false;
+			return result;
+		}
+		/*property CodePage : int read GetCodePage;*/
+		public int CodePage
+		{
+			get
+			{
+				return GetCodePage();
+			}
+		}
+		/*property EncodingName : string read GetEncodingName;*/
+		public string EncodingName
+		{
+			get
+			{
+				return GetEncodingName();
+			}
+		}
+		/*property IsSingleByte : bool read GetIsSingleByte;*/
+		public bool IsSingleByte
+		{
+			get
+			{
+				return GetIsSingleByte();
+			}
+		}
+		/*property MIMEName : string read GetMIMEName;*/
+		public string MIMEName
+		{
+			get
+			{
+				return GetMIMEName();
+			}
+		}
+		/*property ANSI : TEncoding read GetANSI;*/
+		public static TEncoding ANSI
+		{
+			get
+			{
+				return GetANSI();
+			}
+		}
+		/*property ASCII : TEncoding read GetASCII;*/
+		public static TEncoding ASCII
+		{
+			get
+			{
+				return GetASCII();
+			}
+		}
+		/*property BigEndianUnicode : TEncoding read GetBigEndianUnicode;*/
+		public static TEncoding BigEndianUnicode
+		{
+			get
+			{
+				return GetBigEndianUnicode();
+			}
+		}
+		/*property Default : TEncoding read GetDefault;*/
+		public static TEncoding Default
+		{
+			get
+			{
+				return GetDefault();
+			}
+		}
+		/*property Unicode : TEncoding read GetUnicode;*/
+		public static TEncoding Unicode
+		{
+			get
+			{
+				return GetUnicode();
+			}
+		}
+		/*property UTF7 : TEncoding read GetUTF7;*/
+		public static TEncoding UTF7
+		{
+			get
+			{
+				return GetUTF7();
+			}
+		}
+		/*property UTF8 : TEncoding read GetUTF8;*/
+		public static TEncoding UTF8
+		{
+			get
+			{
+				return GetUTF8();
+			}
+		}
+	}	
+
+	public class TMBCSEncoding : TEncoding
 	{
 
+
+		public TMBCSEncoding() {}
+	}	
+
+	public class TUnicodeEncoding : TEncoding
+	{
+
+
+		public TUnicodeEncoding() {}
+	}	
+
+	public class TBigEndianUnicodeEncoding : TUnicodeEncoding
+	{
+
+
+		public TBigEndianUnicodeEncoding() {}
+	}	
+
+	public class TUTF7Encoding : TEncoding
+	{
+
+
+		public TUTF7Encoding() {}
+	}	
+
+	public class TUTF8Encoding : TEncoding
+	{
+
+
+		public TUTF8Encoding() {}
+	}	
+
+	public class TStringBuilder : TObject
+	{
 
 
 /* TStringBuilder */
@@ -2239,6 +2786,37 @@ public class SysutilsInterface
 
 	public class DException : TObject
 	{
+		private string FMessage = string.Empty;
+		private int FHelpContext;
+		private DException FInnerException;
+		private Pointer FStackInfo;
+		protected string GetStackTrace()
+		{
+			string result = string.Empty;
+			return result;
+		}
+		protected void SetInnerException()
+		{
+		}
+		protected void SetStackInfo(Pointer AStackInfo)
+		{
+		}
+		public static void RaiseOuterException(DException E)
+		{
+		}
+		public static void ThrowOuterException(DException E)
+		{
+		}
+		public DException GetBaseException()
+		{
+			DException result = default;
+			return result;
+		}
+		public override string ToString()
+		{
+			string result = string.Empty;
+			return result;
+		}
 		public DException(string Msg)
 		{
 		}
@@ -2274,6 +2852,62 @@ public class SysutilsInterface
 		}
 		public DException(ulong Ident, TVarRec[] Args, int AHelpContext)
 		{
+		}
+		/*property Message : string read FMessage write FMessage;*/
+		public string Message
+		{
+			get
+			{
+				return FMessage;
+			}
+			set
+			{
+				FMessage = value;
+			}
+		}
+		/*property HelpContext : int read FHelpContext write FHelpContext;*/
+		public int HelpContext
+		{
+			get
+			{
+				return FHelpContext;
+			}
+			set
+			{
+				FHelpContext = value;
+			}
+		}
+		/*property InnerException : DException read FInnerException;*/
+		public DException InnerException
+		{
+			get
+			{
+				return FInnerException;
+			}
+		}
+		/*property BaseException : DException read GetBaseException;*/
+		public DException BaseException
+		{
+			get
+			{
+				return GetBaseException();
+			}
+		}
+		/*property StackInfo : Pointer read FStackInfo;*/
+		public Pointer StackInfo
+		{
+			get
+			{
+				return FStackInfo;
+			}
+		}
+		/*property StackTrace : string read GetStackTrace;*/
+		public string StackTrace
+		{
+			get
+			{
+				return GetStackTrace();
+			}
 		}
 	}	
 
@@ -2545,6 +3179,24 @@ public class SysutilsInterface
 		public EConvertError(ulong Ident, TVarRec[] Args, int AHelpContext) : base(Ident, Args, AHelpContext) {}
 		public EConvertError(ulong Ident, int AHelpContext) : base(Ident, AHelpContext) {}
 		public EConvertError(Pointer<TResStringRec> ResStringRec, int AHelpContext) : base(ResStringRec, AHelpContext) {}
+	}	
+
+	public class EListError : DException
+	{
+
+
+		public EListError(string Msg) : base(Msg) {}
+		public EListError(string Msg, params TVarRec[] Args) : base(Msg, Args) {}
+		public EListError(string Msg, TVarRec[] Args, int AHelpContext) : base(Msg, Args, AHelpContext) {}
+		public EListError(string Msg, int AHelpContext) : base(Msg, AHelpContext) {}
+		public EListError(ulong Ident) : base(Ident) {}
+		public EListError(Pointer<TResStringRec> ResStringRec) : base(ResStringRec) {}
+		public EListError(ulong Ident, params TVarRec[] Args) : base(Ident, Args) {}
+		public EListError(Pointer<TResStringRec> ResStringRec, params TVarRec[] Args) : base(ResStringRec, Args) {}
+		public EListError(Pointer<TResStringRec> ResStringRec, TVarRec[] Args, int AHelpContext) : base(ResStringRec, Args, AHelpContext) {}
+		public EListError(ulong Ident, TVarRec[] Args, int AHelpContext) : base(Ident, Args, AHelpContext) {}
+		public EListError(ulong Ident, int AHelpContext) : base(Ident, AHelpContext) {}
+		public EListError(Pointer<TResStringRec> ResStringRec, int AHelpContext) : base(ResStringRec, AHelpContext) {}
 	}	
 
 	public class EEncodingError : DException
@@ -3234,18 +3886,24 @@ public class SysutilsInterface
     Days per month for normal years (False) and leap years (True).
     The second index follows the Delphi TDayTable range 1..12.
   *//*
-  D2CSharp Runtime Library (RTL)
+  D2C Runtime Library (RTL)
 
-  This Delphi source file provides a declaration-oriented mock of selected
-  System.SysUtils functionality required by D2CSharp.
+  This Delphi source file provides a common mock interface
+  for the runtime libraries of the source code converters
+  developed by t2t-soft.
 
-  The file serves two purposes:
-  - it provides symbols and routine signatures used while translating Delphi
-    source code;
-  - it provides the basis for generating the corresponding C# mock file.
+  It serves as the basis for generating mock implementations
+  in various target languages. The generated files serve as
+  a starting point for manual completion of the corresponding
+  runtime libraries.
 
-  The routines below intentionally contain no RTL implementation.  Functions
-  return simple default values and procedures have empty bodies.
+  Originally developed for the D2CSharp project.
+
+  This mock interface is based on publicly available API
+  documentation and independently developed declarations.
+
+  No proprietary Embarcadero RTL implementation source code
+  is included in this file.
 
   Copyright (c) 2026 Dr. Detlef Meyer-Eltz, t2t-soft
   SPDX-License-Identifier: Apache-2.0
@@ -3262,7 +3920,24 @@ public class SysutilsInterface
   See the License for the specific language governing permissions and
   limitations under the License.
 
-  Part of the D2CSharp project by t2t-soft. See LICENSE and NOTICE.
+  Part of the shared runtime library infrastructure of t2t-soft.
+  See LICENSE and NOTICE.
+*/
+
+/*
+  Unit-specific notes:
+
+  This Delphi source file provides a declaration-oriented mock of selected
+  System.SysUtils functionality required for source code translation.
+
+  The file serves two purposes:
+  - it provides symbols and routine signatures used while translating Delphi
+    source code;
+  - it provides the basis for generating the corresponding mock files
+    in the supported target languages.
+
+  The routines below intentionally contain no RTL implementation.  Functions
+  return simple default values and procedures have empty bodies.
 */
   /* File open modes */
 	public const int fmOpenRead = 0x0000;
@@ -3357,6 +4032,21 @@ public delegate bool TTerminateProc();
 public delegate bool TValidatePackageProc(ulong Module);
 public delegate void TPackageInfoProc(string Name, TNameType NameType, byte Flags, Pointer Param);
 public delegate long TGrowCollectionFunc(long OldCapacity, long NewCount);
+	public enum TUncertainState : byte {Maybe,
+                      Yes,
+                      No };
+	//#pragma pack (push, 1)
+
+	//#pragma pack (pop)
+
+	//#pragma pack (push, 1)
+
+	//#pragma pack (pop)
+
+	//#pragma pack (push, 1)
+
+	//#pragma pack (pop)
+
 	//#pragma pack (push, 1)
 
 	//#pragma pack (pop)
@@ -3705,6 +4395,16 @@ public delegate long TGrowCollectionFunc(long OldCapacity, long NewCount);
 		return result;
 	}
 	public static string CurrToStr(Currency Value, TFormatSettings FormatSettings)
+	{
+		string result = string.Empty;
+		return result;
+	}
+	public static string CurrToStrF(Currency Value, TFloatFormat Format, int Digits)
+	{
+		string result = string.Empty;
+		return result;
+	}
+	public static string CurrToStrF(Currency Value, TFloatFormat Format, int Digits, TFormatSettings AFormatSettings)
 	{
 		string result = string.Empty;
 		return result;

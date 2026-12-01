@@ -1,11 +1,22 @@
 {
-  D2CSharp Runtime Library (RTL)
+  D2C Runtime Library (RTL)
 
-  This Delphi source file provides a declaration-oriented mock of selected
-  System.Character functionality required by D2CSharp.
+  This Delphi source file provides a common mock interface
+  for the runtime libraries of the source code converters
+  developed by t2t-soft.
 
-  The file provides public Unicode character types and routine signatures used
-  during translation. Implementations are intentionally empty stubs.
+  It serves as the basis for generating mock implementations
+  in various target languages. The generated files serve as
+  a starting point for manual completion of the corresponding
+  runtime libraries.
+
+  Originally developed for the D2CSharp project.
+
+  This mock interface is based on publicly available API
+  documentation and independently developed declarations.
+
+  No proprietary Embarcadero RTL implementation source code
+  is included in this file.
 
   Copyright (c) 2026 Dr. Detlef Meyer-Eltz, t2t-soft
   SPDX-License-Identifier: Apache-2.0
@@ -22,7 +33,18 @@
   See the License for the specific language governing permissions and
   limitations under the License.
 
-  Part of the D2CSharp project by t2t-soft. See LICENSE and NOTICE.
+  Part of the shared runtime library infrastructure of t2t-soft.
+  See LICENSE and NOTICE.
+}
+
+{
+  Unit-specific notes:
+
+  This Delphi source file provides a declaration-oriented mock of selected
+  System.Character functionality required for source code translation.
+
+  The file provides public Unicode character types and routine signatures used
+  during translation. Implementations are intentionally empty stubs.
 }
 
 unit System.Character;

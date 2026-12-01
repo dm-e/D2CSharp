@@ -6,10 +6,18 @@ namespace Types
 {
 
 /*
-  D2CSharp Runtime Library (RTL)
+  D2C Runtime Library (RTL)
 
-  This C# source file provides the runtime implementation corresponding to
-  the declaration-oriented System.Types MockRTL unit.
+  This C# source file is a runtime counterpart of the shared Delphi
+  mock interfaces used by the source code converters developed by t2t-soft.
+  The shared interfaces serve as the basis for generating mock implementations
+  in various target languages. This file targets C# and may contain manually
+  completed runtime functionality.
+
+  The shared mock interfaces were originally developed for D2CSharp.
+  They are based on publicly available API documentation and independently
+  developed declarations, rather than proprietary Embarcadero RTL
+  implementation source code.
 
   Copyright (c) 2026 Dr. Detlef Meyer-Eltz, t2t-soft
   SPDX-License-Identifier: Apache-2.0
@@ -26,7 +34,12 @@ namespace Types
   See the License for the specific language governing permissions and
   limitations under the License.
 
-  Part of the D2CSharp project by t2t-soft. See LICENSE and NOTICE.
+  Part of the shared runtime library infrastructure of t2t-soft.
+  See LICENSE and NOTICE.
+
+  Unit-specific notes:
+
+  Provides the C# runtime implementation corresponding to the System.Types mock unit.
 */
 
 public static partial class TypesInterface

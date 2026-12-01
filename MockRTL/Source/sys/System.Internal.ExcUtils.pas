@@ -1,18 +1,22 @@
 {
-  D2CSharp Runtime Library (RTL)
+  D2C Runtime Library (RTL)
 
-  This Delphi source file provides a declaration-oriented mock of
-  System.Internal.ExcUtils required by D2CSharp.
+  This Delphi source file provides a common mock interface
+  for the runtime libraries of the source code converters
+  developed by t2t-soft.
 
-  System.Internal.ExcUtils is an internal RTL support unit used by
-  System.SysUtils and the Delphi exception runtime. It is not modeled here
-  as a public application-level API. The unit currently exists so that
-  D2CSharp can resolve RTL dependencies without relying on proprietary
-  Delphi RTL source code.
+  It serves as the basis for generating mock implementations
+  in various target languages. The generated files serve as
+  a starting point for manual completion of the corresponding
+  runtime libraries.
 
-  Additional declarations should only be added when translated source or
-  another MockRTL unit requires a specific symbol and its public signature
-  can be established independently.
+  Originally developed for the D2CSharp project.
+
+  This mock interface is based on publicly available API
+  documentation and independently developed declarations.
+
+  No proprietary Embarcadero RTL implementation source code
+  is included in this file.
 
   Copyright (c) 2026 Dr. Detlef Meyer-Eltz, t2t-soft
   SPDX-License-Identifier: Apache-2.0
@@ -29,7 +33,25 @@
   See the License for the specific language governing permissions and
   limitations under the License.
 
-  Part of the D2CSharp project by t2t-soft. See LICENSE and NOTICE.
+  Part of the shared runtime library infrastructure of t2t-soft.
+  See LICENSE and NOTICE.
+}
+
+{
+  Unit-specific notes:
+
+  This Delphi source file provides a declaration-oriented mock of
+  System.Internal.ExcUtils required for source code translation.
+
+  System.Internal.ExcUtils is an internal RTL support unit used by
+  System.SysUtils and the Delphi exception runtime. It is not modeled here
+  as a public application-level API. The unit currently exists so that
+  the source code converters can resolve RTL dependencies without relying on proprietary
+  Delphi RTL source code.
+
+  Additional declarations should only be added when translated source or
+  another MockRTL unit requires a specific symbol and its public signature
+  can be established independently.
 }
 
 unit System.Internal.ExcUtils;

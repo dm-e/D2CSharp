@@ -14,18 +14,24 @@ namespace Dateutils
 {
 
 /*
-  D2CSharp Runtime Library (RTL)
+  D2C Runtime Library (RTL)
 
-  This Delphi source file provides a declaration-oriented mock of selected
-  System.DateUtils functionality required by D2CSharp.
+  This Delphi source file provides a common mock interface
+  for the runtime libraries of the source code converters
+  developed by t2t-soft.
 
-  The file serves two purposes:
-  - it provides symbols and routine signatures used while translating Delphi
-    source code;
-  - it provides the basis for generating the corresponding C# mock file.
+  It serves as the basis for generating mock implementations
+  in various target languages. The generated files serve as
+  a starting point for manual completion of the corresponding
+  runtime libraries.
 
-  The routines below intentionally contain no RTL implementation. Functions
-  return simple default values and procedures have empty bodies.
+  Originally developed for the D2CSharp project.
+
+  This mock interface is based on publicly available API
+  documentation and independently developed declarations.
+
+  No proprietary Embarcadero RTL implementation source code
+  is included in this file.
 
   Copyright (c) 2026 Dr. Detlef Meyer-Eltz, t2t-soft
   SPDX-License-Identifier: Apache-2.0
@@ -42,7 +48,24 @@ namespace Dateutils
   See the License for the specific language governing permissions and
   limitations under the License.
 
-  Part of the D2CSharp project by t2t-soft. See LICENSE and NOTICE.
+  Part of the shared runtime library infrastructure of t2t-soft.
+  See LICENSE and NOTICE.
+*/
+
+/*
+  Unit-specific notes:
+
+  This Delphi source file provides a declaration-oriented mock of selected
+  System.DateUtils functionality required for source code translation.
+
+  The file serves two purposes:
+  - it provides symbols and routine signatures used while translating Delphi
+    source code;
+  - it provides the basis for generating the corresponding mock files
+    in the supported target languages.
+
+  The routines below intentionally contain no RTL implementation. Functions
+  return simple default values and procedures have empty bodies.
 */
 
 

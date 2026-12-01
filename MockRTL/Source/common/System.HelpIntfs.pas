@@ -1,10 +1,22 @@
 {
-  D2CSharp Runtime Library (RTL)
+  D2C Runtime Library (RTL)
 
-  Independent declaration-oriented Delphi mock source.
-  The corresponding C# files are automatically translated from the
-  Delphi source files by D2CSharp.
-  This notice is retained unchanged in both versions.
+  This Delphi source file provides a common mock interface
+  for the runtime libraries of the source code converters
+  developed by t2t-soft.
+
+  It serves as the basis for generating mock implementations
+  in various target languages. The generated files serve as
+  a starting point for manual completion of the corresponding
+  runtime libraries.
+
+  Originally developed for the D2CSharp project.
+
+  This mock interface is based on publicly available API
+  documentation and independently developed declarations.
+
+  No proprietary Embarcadero RTL implementation source code
+  is included in this file.
 
   Copyright (c) 2026 Dr. Detlef Meyer-Eltz, t2t-soft
   SPDX-License-Identifier: Apache-2.0
@@ -21,10 +33,19 @@
   See the License for the specific language governing permissions and
   limitations under the License.
 
-  Part of the D2CSharp project by t2t-soft. See LICENSE and NOTICE.
+  Part of the shared runtime library infrastructure of t2t-soft.
+  See LICENSE and NOTICE.
 }
 
-{ Declaration-only mock; runtime behavior is implemented in the C# RTL. }
+{
+  Unit-specific notes:
+
+  Independent declaration-oriented Delphi mock source.
+  The corresponding target-language mock files are generated from
+  the Delphi source files by the respective source code converters.
+}
+
+{ Declaration-only mock; runtime behavior belongs to the target RTL. }
 unit System.HelpIntfs;
 interface
 uses System.SysUtils, System.Classes;

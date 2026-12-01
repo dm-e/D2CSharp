@@ -33,6 +33,7 @@ namespace D7_abstract_classes
       Part of the D2CSharp project by t2t-soft. See LICENSE and NOTICE.
     */
 
+
     public class D7_abstract_classesInterface
     {
 

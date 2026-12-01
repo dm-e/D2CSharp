@@ -1,13 +1,49 @@
 {
-  D2CSharp Runtime Library (RTL)
+  D2C Runtime Library (RTL)
+
+  This Delphi source file provides a common mock interface
+  for the runtime libraries of the source code converters
+  developed by t2t-soft.
+
+  It serves as the basis for generating mock implementations
+  in various target languages. The generated files serve as
+  a starting point for manual completion of the corresponding
+  runtime libraries.
+
+  Originally developed for the D2CSharp project.
+
+  This mock interface is based on publicly available API
+  documentation and independently developed declarations.
+
+  No proprietary Embarcadero RTL implementation source code
+  is included in this file.
+
+  Copyright (c) 2026 Dr. Detlef Meyer-Eltz, t2t-soft
+  SPDX-License-Identifier: Apache-2.0
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      https://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+
+  Part of the shared runtime library infrastructure of t2t-soft.
+  See LICENSE and NOTICE.
+}
+
+{
+  Unit-specific notes:
 
   Declaration-oriented mock of System.UITypes.
   Provides shared UI-related RTL types, constants and routine signatures
   for translation. This is not an implementation of the VCL or FMX.
   Vcl.Graphics may expose aliases of types declared here.
-
-  Copyright (c) 2026 Dr. Detlef Meyer-Eltz, t2t-soft
-  SPDX-License-Identifier: Apache-2.0
 }
 
 unit System.UITypes;
@@ -543,22 +579,39 @@ const
 
   { Common font character sets. }
   ANSI_CHARSET = 0;
+  {$NODEFINE ANSI_CHARSET}
   DEFAULT_CHARSET = 1;
+  {$NODEFINE DEFAULT_CHARSET}
   SYMBOL_CHARSET = 2;
+  {$NODEFINE SYMBOL_CHARSET}
   SHIFTJIS_CHARSET = 128;
+  {$NODEFINE SHIFTJIS_CHARSET}
   HANGEUL_CHARSET = 129;
+  {$NODEFINE HANGEUL_CHARSET}
   GB2312_CHARSET = 134;
+  {$NODEFINE GB2312_CHARSET}
   CHINESEBIG5_CHARSET = 136;
+  {$NODEFINE CHINESEBIG5_CHARSET}
   GREEK_CHARSET = 161;
+  {$NODEFINE GREEK_CHARSET}
   TURKISH_CHARSET = 162;
+  {$NODEFINE TURKISH_CHARSET}
   VIETNAMESE_CHARSET = 163;
+  {$NODEFINE VIETNAMESE_CHARSET}
   HEBREW_CHARSET = 177;
+  {$NODEFINE HEBREW_CHARSET}
   ARABIC_CHARSET = 178;
+  {$NODEFINE ARABIC_CHARSET}
   BALTIC_CHARSET = 186;
+  {$NODEFINE BALTIC_CHARSET}
   RUSSIAN_CHARSET = 204;
+  {$NODEFINE RUSSIAN_CHARSET}
   THAI_CHARSET = 222;
+  {$NODEFINE THAI_CHARSET}
   EASTEUROPE_CHARSET = 238;
+  {$NODEFINE EASTEUROPE_CHARSET}
   OEM_CHARSET = 255;
+  {$NODEFINE OEM_CHARSET}
 
   { Standard cursor identifiers. }
   crDefault = 0;

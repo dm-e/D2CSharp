@@ -8,11 +8,24 @@ namespace System
 {
 
 /*
-  D2CSharp Runtime Library (RTL)
+  D2C Runtime Library (RTL)
 
-  This Delphi source file provides the basis for generating C# mock
-  implementations with D2CSharp. The generated files serve as a
-  starting point for manual completion of the C# runtime library.
+  This Delphi source file provides a common mock interface
+  for the runtime libraries of the source code converters
+  developed by t2t-soft.
+
+  It serves as the basis for generating mock implementations
+  in various target languages. The generated files serve as
+  a starting point for manual completion of the corresponding
+  runtime libraries.
+
+  Originally developed for the D2CSharp project.
+
+  This mock interface is based on publicly available API
+  documentation and independently developed declarations.
+
+  No proprietary Embarcadero RTL implementation source code
+  is included in this file.
 
   Copyright (c) 2026 Dr. Detlef Meyer-Eltz, t2t-soft
   SPDX-License-Identifier: Apache-2.0
@@ -29,7 +42,8 @@ namespace System
   See the License for the specific language governing permissions and
   limitations under the License.
 
-  Part of the D2CSharp project by t2t-soft. See LICENSE and NOTICE.
+  Part of the shared runtime library infrastructure of t2t-soft.
+  See LICENSE and NOTICE.
 */
 
 
@@ -65,6 +79,38 @@ public class SystemInterface
 	[Guid("00000000-0000-0000-C000-000000000046")]
 	public interface IInterface
 	{
+	}	
+	public interface IEnumerator : IInterface
+	{
+		TObject GetCurrent();
+		bool MoveNext();
+		void Reset();
+		/*property Current : TObject read GetCurrent;*/
+		TObject Current
+		{
+			get;
+		}
+	}	
+	public interface IEnumerable : IInterface
+	{
+		IEnumerator GetEnumerator();
+	}	
+
+  // The free C++ RTL implements these as plain, non-reference-counted interfaces.
+	public interface IEnumerator<T> : IInterface
+	{
+		T GetCurrent();
+		bool MoveNext();
+		void Reset();
+		/*property Current : T read GetCurrent;*/
+		T Current
+		{
+			get;
+		}
+	}	
+	public interface IEnumerable<T> : IInterface
+	{
+		global::System.Collections.Generic.IEnumerator<T> GetEnumerator();
 	}	
 
 	public struct TInterfaceEntry
@@ -145,6 +191,69 @@ public class SystemInterface
 
 		public TMetaClass() {}
 	}	
+
+  /* Public synchronization API modeled for D2CSharp.
+    Native monitor storage and algorithms are intentionally not modeled.
+    See https://docwiki.embarcadero.com/Libraries/Florence/en/System.TMonitor */
+
+	public struct TMonitor
+	{
+		private static int FDefaultSpinCount;
+
+/* TMonitor */
+		private static void SetDefaultSpinCount(int AValue)
+		{
+		}
+		public static void SetSpinCount(TObject AObject, int ASpinCount)
+		{
+		}
+		public static void Enter(TObject AObject)
+		{
+		}
+		public static bool Enter(TObject AObject, uint Timeout)
+		{
+			bool result = false;
+			return result;
+		}
+		public static void Exit(TObject AObject)
+		{
+		}
+		public static bool TryEnter(TObject AObject)
+		{
+			bool result = false;
+			return result;
+		}
+		public static bool Wait(TObject AObject, uint Timeout)
+		{
+			bool result = false;
+			return result;
+		}
+		public static bool Wait(TObject AObject, TObject ALock, uint Timeout)
+		{
+			bool result = false;
+			return result;
+		}
+		public static void Pulse(TObject AObject)
+		{
+		}
+		public static void PulseAll(TObject AObject)
+		{
+		}
+		/*property DefaultSpinCount : int read FDefaultSpinCount write SetDefaultSpinCount;*/
+		public static int DefaultSpinCount
+		{
+			get
+			{
+				return FDefaultSpinCount;
+			}
+			set
+			{
+				SetDefaultSpinCount(value);
+			}
+		}
+		public static TMonitor CreateRecord(){return new TMonitor();}
+	}	
+  /* Monitor identity is supplied by the managed runtime; no native field. */
 
 	public class TObject
 	{
@@ -327,6 +436,20 @@ public class SystemInterface
 	public class TInterfacedObject : TObject, IInterface
 	{
 		protected int FRefCount;
+
+/* TInterfacedObject */
+		public override void AfterConstruction()
+		{
+		}
+		public override void BeforeDestruction()
+		{
+		}
+		public static new TObject NewInstance()
+		{
+			TObject result = default;
+			result = default;
+			return result;
+		}
 		/*property RefCount : int read FRefCount;*/
 		public int RefCount
 		{
@@ -371,11 +494,24 @@ public class SystemInterface
 	{
 		public DynamicArray(){}
 	}	/*
-  D2CSharp Runtime Library (RTL)
+  D2C Runtime Library (RTL)
 
-  This Delphi source file provides the basis for generating C# mock
-  implementations with D2CSharp. The generated files serve as a
-  starting point for manual completion of the C# runtime library.
+  This Delphi source file provides a common mock interface
+  for the runtime libraries of the source code converters
+  developed by t2t-soft.
+
+  It serves as the basis for generating mock implementations
+  in various target languages. The generated files serve as
+  a starting point for manual completion of the corresponding
+  runtime libraries.
+
+  Originally developed for the D2CSharp project.
+
+  This mock interface is based on publicly available API
+  documentation and independently developed declarations.
+
+  No proprietary Embarcadero RTL implementation source code
+  is included in this file.
 
   Copyright (c) 2026 Dr. Detlef Meyer-Eltz, t2t-soft
   SPDX-License-Identifier: Apache-2.0
@@ -392,12 +528,15 @@ public class SystemInterface
   See the License for the specific language governing permissions and
   limitations under the License.
 
-  Part of the D2CSharp project by t2t-soft. See LICENSE and NOTICE.
+  Part of the shared runtime library infrastructure of t2t-soft.
+  See LICENSE and NOTICE.
 */
 
   /* Basic placeholder types needed by the D2CSharp parser. */
 
   /* Fixed-width signed integer used by System.Types and other RTL units. */
+
+  /* Unicode code points and null-terminated UCS-4 strings. */
 	public enum TFloatSpecial : byte {fsZero,
                     fsNZero,
                     fsDenormal,
@@ -431,14 +570,19 @@ public class SystemInterface
                 tkProcedure };
 
 
+
   /*
     Text, TextFile and File are Delphi compiler intrinsic file types.
     Do not alias them to TTextRec/TFileRec: those records describe the
     runtime representation, not the language-level file types.
   */
+
   /* Text = type TTextRec; */
+
   /* TextFile = type Text; */
+
   /* File = type TFileRec; */
+
   /*
     Public System-unit constants used by translated Delphi source.
 
@@ -463,6 +607,35 @@ public class SystemInterface
 	public const int fmInput = 55217;             /* $D7B1 */
 	public const int fmOutput = 55218;             /* $D7B2 */
 	public const int fmInOut = 55219;             /* $D7B3 */
+
+  /* Variant type codes shared by System and System.Variants. */
+	public const int varEmpty = 0x0000;
+	public const int varNull = 0x0001;
+	public const int varSmallint = 0x0002;
+	public const int varInteger = 0x0003;
+	public const int varSingle = 0x0004;
+	public const int varDouble = 0x0005;
+	public const int varCurrency = 0x0006;
+	public const int varDate = 0x0007;
+	public const int varOleStr = 0x0008;
+	public const int varDispatch = 0x0009;
+	public const int varError = 0x000A;
+	public const int varBoolean = 0x000B;
+	public const int varVariant = 0x000C;
+	public const int varUnknown = 0x000D;
+	public const int varShortInt = 0x0010;
+	public const int varByte = 0x0011;
+	public const int varWord = 0x0012;
+	public const int varLongWord = 0x0013;
+	public const int varInt64 = 0x0014;
+	public const int varUInt64 = 0x0015;
+	public const int varStrArg = 0x0048;
+	public const int varString = 0x0100;
+	public const int varAny = 0x0101;
+	public const int varUString = 0x0102;
+	public const int varTypeMask = 0x0FFF;
+	public const int varArray = 0x2000;
+	public const int varByRef = 0x4000;
 	public static readonly Pointer Nil = new Pointer(new global::System.IntPtr(unchecked((long)(0))));
   /* Standard text files documented by the public System API. */
 
@@ -534,6 +707,22 @@ public class SystemInterface
 		return result;
 	}
 	//# output of equivalent "Trunc" function suppressed
+	public static byte UpCase(byte Value)
+	{
+		byte result = 0;
+		result = Value;
+		if((Value >= 'a') && (Value <= 'z'))
+			result = unchecked((byte)((int)(Value) - (int)('a') + (int)('A')));
+		return result;
+	}
+	public static char UpCase(char Value)
+	{
+		char result = '\0';
+		result = Value;
+		if((Value >= 'a') && (Value <= 'z'))
+			result = unchecked((char)((int)(Value) - (int)('a') + (int)('A')));
+		return result;
+	}
 	public static bool Odd(int X)
 	{
 		bool result = false;
@@ -542,6 +731,20 @@ public class SystemInterface
 	public static bool Odd(long X)
 	{
 		bool result = false;
+		return result;
+	}
+
+/* Pseudo-random number generation */
+	public static double Random()
+	{
+		double result = 0.0D;
+		result = 0.0F;
+		return result;
+	}
+	public static int Random(int ARange)
+	{
+		int result = 0;
+		result = 0;
 		return result;
 	}
 	public const double Pi = 3.1415926535897932385D;
@@ -703,6 +906,9 @@ public class SystemInterface
 	public static void Move(UntypedPointer Source, UntypedPointer Dest, long Count)
 	{
 	}
+	public static void MoveChars(UntypedPointer Source, UntypedPointer Dest, int Count)
+	{
+	}
 	public static void Initialize(UntypedPointer V)
 	{
 	}
@@ -735,6 +941,37 @@ public class SystemInterface
 	{
 	}
 	public static void MemoryBarrier()
+	{
+	}
+
+/* Object synchronization intrinsics */
+	public static bool MonitorEnter(TObject AObject, uint Timeout = 0xFFFFFFFF)
+	{
+		bool result = false;
+		return result;
+	}
+	public static void MonitorExit(TObject AObject)
+	{
+	}
+	public static bool MonitorTryEnter(TObject AObject)
+	{
+		bool result = false;
+		return result;
+	}
+	public static bool MonitorWait(TObject AObject, uint Timeout)
+	{
+		bool result = false;
+		return result;
+	}
+	public static bool MonitorWait(TObject AObject, TObject ALock, uint Timeout)
+	{
+		bool result = false;
+		return result;
+	}
+	public static void MonitorPulse(TObject AObject)
+	{
+	}
+	public static void MonitorPulseAll(TObject AObject)
 	{
 	}
 
@@ -893,7 +1130,89 @@ public class SystemInterface
 	public static void SetString(ref string S, PChar Buffer, int Len)
 	{
 	}
-	public static [] Slice<T> (T[] A, int Count)
+
+/* Wide-character string conversion */
+	public static PChar StringToWideChar(string Source, PChar Dest, int DestSize)
+	{
+		PChar result = default;
+		result = Dest;
+		return result;
+	}
+	public static string WideCharToString(PChar Source)
+	{
+		string result = string.Empty;
+		result = "";
+		return result;
+	}
+	public static string WideCharLenToString(PChar Source, int SourceLen)
+	{
+		string result = string.Empty;
+		result = "";
+		return result;
+	}
+
+/* UTF-8 and UCS-4 conversion routines */
+	public static AnsiString AnsiToUtf8(string S)
+	{
+		AnsiString result = AnsiString.Empty;
+		result = "";
+		return result;
+	}
+	public static string UTF8ToString(AnsiString S)
+	{
+		string result = string.Empty;
+		result = "";
+		return result;
+	}
+	public static string UTF8ToString(ShortString S)
+	{
+		string result = string.Empty;
+		result = "";
+		return result;
+	}
+	public static string UTF8ToString(PAnsiChar S)
+	{
+		string result = string.Empty;
+		result = "";
+		return result;
+	}
+	public static string UTF8ToString(byte[] S)
+	{
+		string result = string.Empty;
+		result = "";
+		return result;
+	}
+	public static string UTF8ToString(byte[] S)
+	{
+		string result = string.Empty;
+		result = "";
+		return result;
+	}
+	public static uint[] UnicodeStringToUCS4String(string S)
+	{
+		uint[] result = null;
+		result = default;
+		return result;
+	}
+	public static string UCS4StringToWideString(uint[] S)
+	{
+		string result = string.Empty;
+		result = "";
+		return result;
+	}
+	public static int UnicodeToUtf8(PAnsiChar Dest, PChar Source, int MaxBytes)
+	{
+		int result = 0;
+		result = 0;
+		return result;
+	}
+	public static uint UnicodeToUtf8(PAnsiChar Dest, uint MaxDestBytes, PChar Source, uint SourceChars)
+	{
+		uint result = 0;
+		result = 0;
+		return result;
+	}
+	public static T[] Slice<T> (T[] A, int Count)
 	{
 		T[] result = null;
 		result = default;
@@ -1336,8 +1655,6 @@ file class SystemImplementation
 {
 
 
-/* TInterfacedObject */  
-
 /* Numeric intrinsics */
 
 /* Ordinal and type intrinsics */
@@ -1408,6 +1725,8 @@ end;
 
 /* Pointer and memory intrinsics */
 
+/* Object synchronization intrinsics */
+
 /* Atomic intrinsics */
 
 /* String and dynamic-array intrinsics */
@@ -1423,6 +1742,8 @@ function Copy(A; Index, Count: Integer): Variant;
 begin
 end;
 */
+
+/* UTF-8 and UCS-4 conversion routines */
 
 /* Set intrinsics */
 

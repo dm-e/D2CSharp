@@ -10,14 +10,18 @@ namespace Windows
 {
 
 /*
-  D2CSharp Runtime Library (RTL)
+  D2C Runtime Library (RTL)
 
-  Mocking declarations for Delphi Winapi.Windows.
-  Target compatibility: RAD Studio XE3.
+  This C# source file is a runtime counterpart of the shared Delphi
+  mock interfaces used by the source code converters developed by t2t-soft.
+  The shared interfaces serve as the basis for generating mock implementations
+  in various target languages. This file targets C# and may contain manually
+  completed runtime functionality.
 
-  This file intentionally contains declarations and empty implementations
-  only. It is not a replacement for the Windows API and is intended as input
-  for D2CSharp translation and type resolution.
+  The shared mock interfaces were originally developed for D2CSharp.
+  They are based on publicly available API documentation and independently
+  developed declarations, rather than proprietary Embarcadero RTL
+  implementation source code.
 
   Copyright (c) 2026 Dr. Detlef Meyer-Eltz, t2t-soft
   SPDX-License-Identifier: Apache-2.0
@@ -34,7 +38,13 @@ namespace Windows
   See the License for the specific language governing permissions and
   limitations under the License.
 
-  Part of the D2CSharp project by t2t-soft. See LICENSE and NOTICE.
+  Part of the shared runtime library infrastructure of t2t-soft.
+  See LICENSE and NOTICE.
+
+  Unit-specific notes:
+
+  Provides selected Winapi.Windows compatibility declarations targeting RAD Studio XE3.
+  It is not a complete replacement for the Windows API.
 */
 
 public class WindowsInterface

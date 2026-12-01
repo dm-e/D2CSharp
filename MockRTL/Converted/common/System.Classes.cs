@@ -1,9 +1,11 @@
 using System.Sysutils;
+using System.Types;
 using System;
 using static System.Classes.ClassesImplementation;
 using static System.Classes.ClassesInterface;
 using static System.SystemInterface;
 using static System.Sysutils.SysutilsInterface;
+using static System.Types.TypesInterface;
 
 namespace System
 {
@@ -12,18 +14,24 @@ namespace Classes
 {
 
 /*
-  D2CSharp Runtime Library (RTL)
+  D2C Runtime Library (RTL)
 
-  This Delphi source file provides a declaration-oriented mock of selected
-  System.Classes functionality required by D2CSharp.
+  This Delphi source file provides a common mock interface
+  for the runtime libraries of the source code converters
+  developed by t2t-soft.
 
-  The file serves two purposes:
-  - it provides symbols and routine signatures used while translating Delphi
-    source code;
-  - it provides the basis for generating the corresponding C# mock file.
+  It serves as the basis for generating mock implementations
+  in various target languages. The generated files serve as
+  a starting point for manual completion of the corresponding
+  runtime libraries.
 
-  The routines below intentionally contain no RTL implementation. Functions
-  return simple default values and procedures have empty bodies.
+  Originally developed for the D2CSharp project.
+
+  This mock interface is based on publicly available API
+  documentation and independently developed declarations.
+
+  No proprietary Embarcadero RTL implementation source code
+  is included in this file.
 
   Copyright (c) 2026 Dr. Detlef Meyer-Eltz, t2t-soft
   SPDX-License-Identifier: Apache-2.0
@@ -40,7 +48,24 @@ namespace Classes
   See the License for the specific language governing permissions and
   limitations under the License.
 
-  Part of the D2CSharp project by t2t-soft. See LICENSE and NOTICE.
+  Part of the shared runtime library infrastructure of t2t-soft.
+  See LICENSE and NOTICE.
+*/
+
+/*
+  Unit-specific notes:
+
+  This Delphi source file provides a declaration-oriented mock of selected
+  System.Classes functionality required for source code translation.
+
+  The file serves two purposes:
+  - it provides symbols and routine signatures used while translating Delphi
+    source code;
+  - it provides the basis for generating the corresponding mock files
+    in the supported target languages.
+
+  The routines below intentionally contain no RTL implementation. Functions
+  return simple default values and procedures have empty bodies.
 */
 
 
@@ -65,12 +90,36 @@ public class ClassesInterface
 		public EStringListError(Pointer<TResStringRec> ResStringRec, int AHelpContext) : base(ResStringRec, AHelpContext) {}
 	}	
 
+	public class TPersistent : TObject
+	{
+
+
+/* TPersistent */
+		protected void AssignError(TPersistent Source)
+		{
+		}
+		protected virtual void AssignTo(TPersistent Dest)
+		{
+		}
+		public virtual void Assign(TPersistent Source)
+		{
+		}
+		public virtual string GetNamePath()
+		{
+			string result = string.Empty;
+			result = "";
+			return result;
+		}
+
+		public TPersistent() {}
+	}	
+
 	public class TInterfacedPersistent : TPersistent, IInterface
 	{
 
 
 /* TInterfacedPersistent */
-		protected virtual int QueryInterface(Guid IID, out object Obj)
+		protected virtual int /*stdcall*/ QueryInterface(Guid IID, out object Obj)
 		{
 			Obj = null;
 			int result = 0;
@@ -167,6 +216,40 @@ public class ClassesInterface
 	// ClassRef<TComponent> TComponentClass;
 
 	// ClassRef<TCollectionItem> TCollectionItemClass;
+
+	public class TListEnumerator : TObject
+	{
+		private TList FList;
+		private int FIndex;
+		public Pointer GetCurrent()
+		{
+			Pointer result = default;
+			result = default;
+			return result;
+		}
+
+/* TListEnumerator */
+		public TListEnumerator(TList AList)
+		{
+			;
+		}
+		public bool MoveNext()
+		{
+			bool result = false;
+			result = false;
+			return result;
+		}
+		/*property Current : Pointer read GetCurrent;*/
+		public Pointer Current
+		{
+			get
+			{
+				return GetCurrent();
+			}
+		}
+
+		public TListEnumerator() {}
+	}	
 
 	public class TList : TObject
 	{
@@ -293,6 +376,14 @@ public class ClassesInterface
 				SetCount(value);
 			}
 		}
+		/*property List : TPointerList read FList;*/
+		public Pointer[] List
+		{
+			get
+			{
+				return FList;
+			}
+		}
 		/*property Items [Index: integer]: Pointer read Get write Put default ;*/
 		public Pointer ReadPropertyItems(int Index) { return Get(Index);}
 		public void WritePropertyItems(int Index, Pointer Item){Put(Index, Item);}
@@ -309,40 +400,6 @@ public class ClassesInterface
 		}
 
 		public TList() {}
-	}	
-
-	public class TListEnumerator : TObject
-	{
-		private TList FList;
-		private int FIndex;
-		private Pointer GetCurrent()
-		{
-			Pointer result = default;
-			result = default;
-			return result;
-		}
-
-/* TListEnumerator */
-		public TListEnumerator(TList AList)
-		{
-			;
-		}
-		public bool MoveNext()
-		{
-			bool result = false;
-			result = false;
-			return result;
-		}
-		/*property Current : Pointer read GetCurrent;*/
-		public Pointer Current
-		{
-			get
-			{
-				return GetCurrent();
-			}
-		}
-
-		public TListEnumerator() {}
 	}	
 
 	public class TBits : TObject
@@ -396,6 +453,40 @@ public class ClassesInterface
 		}
 
 		public TBits() {}
+	}	
+
+	public class TInterfaceListEnumerator : TObject
+	{
+		private TInterfaceList FList;
+		private int FIndex;
+		public IInterface GetCurrent()
+		{
+			IInterface result = default;
+			result = default;
+			return result;
+		}
+
+/* TInterfaceListEnumerator */
+		public TInterfaceListEnumerator(TInterfaceList AList)
+		{
+			;
+		}
+		public bool MoveNext()
+		{
+			bool result = false;
+			result = false;
+			return result;
+		}
+		/*property Current : IInterface read GetCurrent;*/
+		public IInterface Current
+		{
+			get
+			{
+				return GetCurrent();
+			}
+		}
+
+		public TInterfaceListEnumerator() {}
 	}	
 
 	public class TInterfaceList : TInterfacedObject, IInterfaceList, IInterfaceListEx
@@ -527,40 +618,6 @@ public class ClassesInterface
 		public TInterfaceList() {}
 	}	
 
-	public class TInterfaceListEnumerator : TObject
-	{
-		private TInterfaceList FList;
-		private int FIndex;
-		private IInterface GetCurrent()
-		{
-			IInterface result = default;
-			result = default;
-			return result;
-		}
-
-/* TInterfaceListEnumerator */
-		public TInterfaceListEnumerator(TInterfaceList AList)
-		{
-			;
-		}
-		public bool MoveNext()
-		{
-			bool result = false;
-			result = false;
-			return result;
-		}
-		/*property Current : IInterface read GetCurrent;*/
-		public IInterface Current
-		{
-			get
-			{
-				return GetCurrent();
-			}
-		}
-
-		public TInterfaceListEnumerator() {}
-	}	
-
 	public class TObservers : TObject
 	{
 		private TCanObserveEvent FOnCanObserve;
@@ -681,30 +738,6 @@ public class ClassesInterface
 		public TLinkObservers() {}
 	}	
 
-	public class TPersistent : TObject
-	{
-
-
-/* TPersistent */
-		protected void AssignError(TPersistent Source)
-		{
-		}
-		protected virtual void AssignTo(TPersistent Dest)
-		{
-		}
-		public virtual void Assign(TPersistent Source)
-		{
-		}
-		public virtual string GetNamePath()
-		{
-			string result = string.Empty;
-			result = "";
-			return result;
-		}
-
-		public TPersistent() {}
-	}	
-
 	public class TCollectionItem : TPersistent
 	{
 		private TCollection FCollection;
@@ -803,13 +836,13 @@ public class ClassesInterface
 			result = 0;
 			return result;
 		}
-		private TCollectionItem GetItem(int Index)
+		protected TCollectionItem GetItem(int Index)
 		{
 			TCollectionItem result = default;
 			result = default;
 			return result;
 		}
-		private void SetItem(int Index, TCollectionItem Value)
+		protected void SetItem(int Index, TCollectionItem Value)
 		{
 		}
 		protected TCollectionItem Add()
@@ -1336,7 +1369,7 @@ public class ClassesInterface
 	public class TStringList : TStrings
 	{
 		private bool FCaseSensitive;
-		private TDuplicates FDuplicates;
+		private TDuplicates.TDuplicates FDuplicates;
 		private bool FOwnsObjects;
 		private bool FSorted;
 		private TNotifyEvent FOnChange;
@@ -1455,7 +1488,7 @@ public class ClassesInterface
 			}
 		}
 		/*property Duplicates : TDuplicates read FDuplicates write FDuplicates;*/
-		public TDuplicates Duplicates
+		public TDuplicates.TDuplicates Duplicates
 		{
 			get
 			{
@@ -2080,7 +2113,7 @@ public class ClassesInterface
 	public class TThreadList : TObject
 	{
 		private TList FList;
-		private TDuplicates FDuplicates;
+		private TDuplicates.TDuplicates FDuplicates;
 
 /* TThreadList */
 		public TThreadList()
@@ -2113,7 +2146,7 @@ public class ClassesInterface
 		{
 		}
 		/*property Duplicates : TDuplicates read FDuplicates write FDuplicates;*/
-		public TDuplicates Duplicates
+		public TDuplicates.TDuplicates Duplicates
 		{
 			get
 			{
@@ -2371,6 +2404,9 @@ public class ClassesInterface
 		{
 			;
 		}
+		public TStreamReader(TStream Stream, bool DetectBOM)
+		{
+		}
 		public TStreamReader(TStream Stream, TEncoding Encoding, bool DetectBOM = true, int BufferSize = 1024)
 		{
 			;
@@ -2378,6 +2414,9 @@ public class ClassesInterface
 		public TStreamReader(string Filename)
 		{
 			;
+		}
+		public TStreamReader(string Filename, bool DetectBOM)
+		{
 		}
 		public TStreamReader(string Filename, TEncoding Encoding, bool DetectBOM = true, int BufferSize = 1024)
 		{
@@ -2981,6 +3020,7 @@ public class ClassesInterface
 	public class TFiler : TObject
 	{
 		private TComponent FRoot;
+		private bool FIgnoreChildren;
 		protected void DefineProperty(string Name, TReaderProc ReadData, TWriterProc WriteData, bool HasData)
 		{
 		}
@@ -3011,15 +3051,39 @@ public class ClassesInterface
 				FRoot = value;
 			}
 		}
+		/*property IgnoreChildren : bool read FIgnoreChildren write FIgnoreChildren;*/
+		public bool IgnoreChildren
+		{
+			get
+			{
+				return FIgnoreChildren;
+			}
+			set
+			{
+				FIgnoreChildren = value;
+			}
+		}
 
 		public TFiler() {}
 	}	
 
 	public class TReader : TFiler
 	{
-
+		private TReaderError FOnError;
+		private TReferenceNameEvent FOnReferenceName;
+		private TFindComponentInstanceEvent FOnFindComponentInstance;
+		private TFindMethodEvent FOnFindMethod;
+		private TFindMethodInstanceEvent FOnFindMethodInstance;
+		private TSetNameEvent FOnSetName;
+		private TFindComponentClassEvent FOnFindComponentClass;
+		private TCreateComponentEvent FOnCreateComponent;
+		private TAncestorNotFoundEvent FOnAncestorNotFound;
+		private TComponent FOwner;
 
 /* TReader */
+		protected virtual void ReferenceName(ref string Name)
+		{
+		}
 		public TReader(TStream Stream, int BufSize)
 		:		base(Stream, BufSize)
 		{
@@ -3088,6 +3152,27 @@ public class ClassesInterface
 			result = 0;
 			return result;
 		}
+		public bool EndOfList()
+		{
+			bool result = false;
+			result = false;
+			return result;
+		}
+		public TValueType NextValue()
+		{
+			TValueType result = TValueType.vaNull;
+			result = TValueType.vaNull;
+			return result;
+		}
+		public TValueType ReadValue()
+		{
+			TValueType result = TValueType.vaNull;
+			result = TValueType.vaNull;
+			return result;
+		}
+		public void SkipValue()
+		{
+		}
 		public bool ReadListBegin()
 		{
 			bool result = false;
@@ -3114,13 +3199,135 @@ public class ClassesInterface
 			Variant result = default(Variant);
 			return result;
 		}
+		/*property OnReferenceName : TReferenceNameEvent read FOnReferenceName write FOnReferenceName;*/
+		public TReferenceNameEvent OnReferenceName
+		{
+			get
+			{
+				return FOnReferenceName;
+			}
+			set
+			{
+				FOnReferenceName = value;
+			}
+		}
+		/*property OnFindComponentInstance : TFindComponentInstanceEvent read FOnFindComponentInstance write FOnFindComponentInstance;*/
+		public TFindComponentInstanceEvent OnFindComponentInstance
+		{
+			get
+			{
+				return FOnFindComponentInstance;
+			}
+			set
+			{
+				FOnFindComponentInstance = value;
+			}
+		}
+		/*property OnError : TReaderError read FOnError write FOnError;*/
+		public TReaderError OnError
+		{
+			get
+			{
+				return FOnError;
+			}
+			set
+			{
+				FOnError = value;
+			}
+		}
+		/*property OnFindMethod : TFindMethodEvent read FOnFindMethod write FOnFindMethod;*/
+		public TFindMethodEvent OnFindMethod
+		{
+			get
+			{
+				return FOnFindMethod;
+			}
+			set
+			{
+				FOnFindMethod = value;
+			}
+		}
+		/*property OnFindMethodInstance : TFindMethodInstanceEvent read FOnFindMethodInstance write FOnFindMethodInstance;*/
+		public TFindMethodInstanceEvent OnFindMethodInstance
+		{
+			get
+			{
+				return FOnFindMethodInstance;
+			}
+			set
+			{
+				FOnFindMethodInstance = value;
+			}
+		}
+		/*property OnSetName : TSetNameEvent read FOnSetName write FOnSetName;*/
+		public TSetNameEvent OnSetName
+		{
+			get
+			{
+				return FOnSetName;
+			}
+			set
+			{
+				FOnSetName = value;
+			}
+		}
+		/*property OnFindComponentClass : TFindComponentClassEvent read FOnFindComponentClass write FOnFindComponentClass;*/
+		public TFindComponentClassEvent OnFindComponentClass
+		{
+			get
+			{
+				return FOnFindComponentClass;
+			}
+			set
+			{
+				FOnFindComponentClass = value;
+			}
+		}
+		/*property OnCreateComponent : TCreateComponentEvent read FOnCreateComponent write FOnCreateComponent;*/
+		public TCreateComponentEvent OnCreateComponent
+		{
+			get
+			{
+				return FOnCreateComponent;
+			}
+			set
+			{
+				FOnCreateComponent = value;
+			}
+		}
+		/*property OnAncestorNotFound : TAncestorNotFoundEvent read FOnAncestorNotFound write FOnAncestorNotFound;*/
+		public TAncestorNotFoundEvent OnAncestorNotFound
+		{
+			get
+			{
+				return FOnAncestorNotFound;
+			}
+			set
+			{
+				FOnAncestorNotFound = value;
+			}
+		}
+		/*property Owner : TComponent read FOwner write FOwner;*/
+		public TComponent Owner
+		{
+			get
+			{
+				return FOwner;
+			}
+			set
+			{
+				FOwner = value;
+			}
+		}
 
 		public TReader() {}
 	}	
 
 	public class TWriter : TFiler
 	{
-
+		private TFindMethodNameEvent FOnFindMethodName;
+		private TFindAncestorEvent FOnFindAncestor;
+		private TComponent FRootAncestor;
 
 /* TWriter */
 		public TWriter(TStream Stream, int BufSize)
@@ -3166,6 +3373,45 @@ public class ClassesInterface
 		}
 		public void WriteRootComponent(TComponent Root)
 		{
+		}
+		public void WriteDescendent(TComponent Root, TComponent AAncestor)
+		{
+		}
+		/*property OnFindMethodName : TFindMethodNameEvent read FOnFindMethodName write FOnFindMethodName;*/
+		public TFindMethodNameEvent OnFindMethodName
+		{
+			get
+			{
+				return FOnFindMethodName;
+			}
+			set
+			{
+				FOnFindMethodName = value;
+			}
+		}
+		/*property OnFindAncestor : TFindAncestorEvent read FOnFindAncestor write FOnFindAncestor;*/
+		public TFindAncestorEvent OnFindAncestor
+		{
+			get
+			{
+				return FOnFindAncestor;
+			}
+			set
+			{
+				FOnFindAncestor = value;
+			}
+		}
+		/*property RootAncestor : TComponent read FRootAncestor write FRootAncestor;*/
+		public TComponent RootAncestor
+		{
+			get
+			{
+				return FRootAncestor;
+			}
+			set
+			{
+				FRootAncestor = value;
+			}
 		}
 		public void WriteString(string Value)
 		{
@@ -3275,9 +3521,6 @@ public class ClassesInterface
 		protected virtual void SetParentComponent(TComponent Value)
 		{
 		}
-		protected void SetSubComponent(bool IsSubComponent)
-		{
-		}
 		protected virtual void Updating()
 		{
 		}
@@ -3350,6 +3593,9 @@ public class ClassesInterface
 			return result;
 		}
 		public void InsertComponent(TComponent AComponent)
+		{
+		}
+		public void SetSubComponent(bool IsSubComponent)
 		{
 		}
 		public void RemoveComponent(TComponent AComponent)
@@ -3643,6 +3889,7 @@ public class ClassesInterface
 	}	
 	public const int fmCreate = 0xFFFF;
 	public const int MaxListSize = 0x07FFFFFF;
+  // Delphi Tokyo exposes the SysUtils exception under System.Classes.
 	public enum TSeekOrigin : byte {soBeginning,
                   soCurrent,
                   soEnd };
@@ -3655,12 +3902,45 @@ public delegate bool TCanObserveEvent(int ID);
 public delegate void TObserverAddedEvent(int ID, IObserver Observer);
 public delegate void TGetStrProc(string S);
 public delegate void TGetObjectProc(string S, TObject AObject);
+	public enum TValueType : byte {vaNull,
+                 vaList,
+                 vaInt8,
+                 vaInt16,
+                 vaInt32,
+                 vaExtended,
+                 vaString,
+                 vaIdent,
+                 vaFalse,
+                 vaTrue,
+                 vaBinary,
+                 vaSet,
+                 vaLString,
+                 vaNil,
+                 vaCollection,
+                 vaSingle,
+                 vaCurrency,
+                 vaDate,
+                 vaWString,
+                 vaInt64,
+                 vaUTF8String,
+                 vaDouble };
 public delegate void TReaderProc(TReader Reader);
+public delegate void TReaderError(TReader Reader, string Message, ref bool Handled);
+public delegate void TReferenceNameEvent(TReader Reader, ref string Name);
+public delegate void TFindComponentInstanceEvent(TReader Reader, string Name, ref Pointer Instance);
+public delegate void TFindMethodEvent(TReader Reader, string MethodName, ref Pointer Address, ref bool Error);
+public delegate void TFindMethodInstanceEvent(TReader Reader, string MethodName, ref TMethod AMethod, ref bool Error);
+public delegate void TFindMethodNameEvent(TWriter Writer, TMethod AMethod, ref string MethodName);
+public delegate void TFindAncestorEvent(TWriter Writer, TComponent Component, string Name, ref TComponent Ancestor, ref TComponent RootAncestor);
+public delegate void TSetNameEvent(TReader Reader, TComponent Component, ref string Name);
 public delegate void TWriterProc(TWriter Writer);
 public delegate void TStreamProc(TStream Stream);
 public delegate void TGetChildProc(TComponent Child);
 public delegate int TListSortCompare(Pointer Item1, Pointer Item2);
 public delegate int TStringListSortCompare(TStringList List, int Index1, int Index2);
+public delegate void TFindComponentClassEvent(TReader Reader, string ClassName, ref TClass ComponentClass);
+public delegate void TCreateComponentEvent(TReader Reader, TClass ComponentClass, ref TComponent Component);
+public delegate void TAncestorNotFoundEvent(TReader Reader, string ComponentName, TClass ComponentClass, ref TComponent Component);
 	public enum TComponentStateItem : byte {csLoading,
                           csReading,
                           csWriting,
@@ -3683,9 +3963,7 @@ public delegate int TStringListSortCompare(TStringList List, int Index1, int Ind
                           sdNameValueSeparator,
                           sdLineBreak,
                           sdStrictDelimiter };
-	public enum TDuplicates : byte {dupIgnore,
-                  dupAccept,
-                  dupError };
+
 	public enum TListNotification : byte {lnAdded,
                         lnExtracted,
                         lnDeleted };
@@ -3702,6 +3980,35 @@ public delegate int TStringListSortCompare(TStringList List, int Index1, int Ind
              toFloat,
              toWString };
 
+
+  // Backing array type of TList.List (Delphi Tokyo).
+	public static void RegisterClassAlias(TClass AClass, string Alias)
+	{
+	}
+	public static void UnRegisterClass(TClass AClass)
+	{
+	}
+	public static void RegisterClasses(TClass[] AClasses)
+	{
+	}
+	public static void UnRegisterClasses(TClass[] AClasses)
+	{
+	}
+	public static TClass GetClass(string AClassName)
+	{
+		TClass result = default;
+		result = default;
+		return result;
+	}
+	public static int HexToBin(PChar Text, UntypedPointer Buffer, int BufSize)
+	{
+		int result = 0;
+		result = 0;
+		return result;
+	}
+	public static void BinToHex(UntypedPointer Buffer, PChar Text, int BufSize)
+	{
+	}
 	public static ushort StreamOriginalFormat()
 	{
 		ushort result = 0;

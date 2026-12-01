@@ -1,9 +1,11 @@
 using System.Classes;
 using System.Sysutils;
+using System.Types;
 using System;
 using static System.Classes.ClassesInterface;
 using static System.SystemInterface;
 using static System.Sysutils.SysutilsInterface;
+using static System.Types.TypesInterface;
 using static System.Widestrings.WidestringsImplementation;
 using static System.Widestrings.WidestringsInterface;
 
@@ -14,19 +16,93 @@ namespace Widestrings
 {
 
 /*
-  D2CSharp Runtime Library (RTL)
+  D2C Runtime Library (RTL)
+
+  This Delphi source file provides a common mock interface
+  for the runtime libraries of the source code converters
+  developed by t2t-soft.
+
+  It serves as the basis for generating mock implementations
+  in various target languages. The generated files serve as
+  a starting point for manual completion of the corresponding
+  runtime libraries.
+
+  Originally developed for the D2CSharp project.
+
+  This mock interface is based on publicly available API
+  documentation and independently developed declarations.
+
+  No proprietary Embarcadero RTL implementation source code
+  is included in this file.
+
+  Copyright (c) 2026 Dr. Detlef Meyer-Eltz, t2t-soft
+  SPDX-License-Identifier: Apache-2.0
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      https://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+
+  Part of the shared runtime library infrastructure of t2t-soft.
+  See LICENSE and NOTICE.
+*/
+
+/*
+  Unit-specific notes:
 
   Declaration-oriented mock of System.WideStrings.
   Independently authored interface skeleton for Delphi source translation.
   Methods intentionally do not implement string-list behavior.
-
-  Copyright (c) 2026 Dr. Detlef Meyer-Eltz, t2t-soft
-  SPDX-License-Identifier: Apache-2.0
 */
 
 
 public class WidestringsInterface
 {
+
+	public class TWideStringsEnumerator : TObject
+	{
+		private TWideStrings FStrings;
+		private int FIndex;
+
+/* TWideStringsEnumerator.GetCurrent */
+		public string GetCurrent()
+		{
+			string result = string.Empty;
+			result = "";
+			return result;
+		}
+
+/* TWideStringsEnumerator.Create */
+		public TWideStringsEnumerator(TWideStrings AStrings)
+		{
+			;
+		}
+
+/* TWideStringsEnumerator.MoveNext */
+		public bool MoveNext()
+		{
+			bool result = false;
+			result = false;
+			return result;
+		}
+		/*property Current : string read GetCurrent;*/
+		public string Current
+		{
+			get
+			{
+				return GetCurrent();
+			}
+		}
+
+		public TWideStringsEnumerator() {}
+	}	
 
 	abstract public class TWideStrings : TPersistent
 	{
@@ -679,44 +755,6 @@ public class WidestringsInterface
 				FOnChanging = value;
 			}
 		}
-	}	
-
-	public class TWideStringsEnumerator : TObject
-	{
-		private TWideStrings FStrings;
-		private int FIndex;
-
-/* TWideStringsEnumerator.GetCurrent */
-		private string GetCurrent()
-		{
-			string result = string.Empty;
-			result = "";
-			return result;
-		}
-
-/* TWideStringsEnumerator.Create */
-		public TWideStringsEnumerator(TWideStrings AStrings)
-		{
-			;
-		}
-
-/* TWideStringsEnumerator.MoveNext */
-		public bool MoveNext()
-		{
-			bool result = false;
-			result = false;
-			return result;
-		}
-		/*property Current : string read GetCurrent;*/
-		public string Current
-		{
-			get
-			{
-				return GetCurrent();
-			}
-		}
-
-		public TWideStringsEnumerator() {}
 	}	
 public delegate int TWideStringListSortCompare(TWideStringList List, int Index1, int Index2);
 	

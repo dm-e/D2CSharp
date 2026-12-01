@@ -11,15 +11,51 @@ namespace Uitypes
 {
 
 /*
-  D2CSharp Runtime Library (RTL)
+  D2C Runtime Library (RTL)
+
+  This Delphi source file provides a common mock interface
+  for the runtime libraries of the source code converters
+  developed by t2t-soft.
+
+  It serves as the basis for generating mock implementations
+  in various target languages. The generated files serve as
+  a starting point for manual completion of the corresponding
+  runtime libraries.
+
+  Originally developed for the D2CSharp project.
+
+  This mock interface is based on publicly available API
+  documentation and independently developed declarations.
+
+  No proprietary Embarcadero RTL implementation source code
+  is included in this file.
+
+  Copyright (c) 2026 Dr. Detlef Meyer-Eltz, t2t-soft
+  SPDX-License-Identifier: Apache-2.0
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      https://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+
+  Part of the shared runtime library infrastructure of t2t-soft.
+  See LICENSE and NOTICE.
+*/
+
+/*
+  Unit-specific notes:
 
   Declaration-oriented mock of System.UITypes.
   Provides shared UI-related RTL types, constants and routine signatures
   for translation. This is not an implementation of the VCL or FMX.
   Vcl.Graphics may expose aliases of types declared here.
-
-  Copyright (c) 2026 Dr. Detlef Meyer-Eltz, t2t-soft
-  SPDX-License-Identifier: Apache-2.0
 */
 
 
@@ -660,23 +696,6 @@ public delegate int UitypesDelegate1(uint Color);
 	public const int mrYesToAll = 14;
 
   /* Common font character sets. */
-	public const int ANSI_CHARSET = 0;
-	public const int DEFAULT_CHARSET = 1;
-	public const int SYMBOL_CHARSET = 2;
-	public const int SHIFTJIS_CHARSET = 128;
-	public const int HANGEUL_CHARSET = 129;
-	public const int GB2312_CHARSET = 134;
-	public const int CHINESEBIG5_CHARSET = 136;
-	public const int GREEK_CHARSET = 161;
-	public const int TURKISH_CHARSET = 162;
-	public const int VIETNAMESE_CHARSET = 163;
-	public const int HEBREW_CHARSET = 177;
-	public const int ARABIC_CHARSET = 178;
-	public const int BALTIC_CHARSET = 186;
-	public const int RUSSIAN_CHARSET = 204;
-	public const int THAI_CHARSET = 222;
-	public const int EASTEUROPE_CHARSET = 238;
-	public const int OEM_CHARSET = 255;
 
   /* Standard cursor identifiers. */
 	public const int crDefault = 0;

@@ -1,10 +1,14 @@
 /*
-  D2CSharp Runtime Library (RTL)
+  D2C Runtime Library (RTL)
 
-  System.TextIO.cs contains the text and file I/O implementation of
-  System.SystemInterface.  It is maintained separately from the generated
-  System.cs so that the generated System unit and the hand-maintained .NET
-  I/O bridge remain clearly separated.
+  This C# source file provides hand-maintained runtime functionality
+  supporting the shared Delphi mock interfaces used by the source code
+  converters developed by t2t-soft.
+
+  The shared mock interfaces were originally developed for D2CSharp.
+  They are based on publicly available API documentation and independently
+  developed declarations, rather than proprietary Embarcadero RTL
+  implementation source code.
 
   Copyright (c) 2026 Dr. Detlef Meyer-Eltz, t2t-soft
   SPDX-License-Identifier: Apache-2.0
@@ -20,6 +24,15 @@
   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
   See the License for the specific language governing permissions and
   limitations under the License.
+
+  Part of the shared runtime library infrastructure of t2t-soft.
+  See LICENSE and NOTICE.
+
+  Unit-specific notes:
+
+  Contains the text and file I/O implementation of System.SystemInterface.
+  It is maintained separately from the generated System.cs to keep the
+  hand-maintained .NET I/O bridge separate from the generated System unit.
 */
 
 #nullable enable

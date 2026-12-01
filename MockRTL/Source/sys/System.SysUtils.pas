@@ -1,16 +1,22 @@
 {
-  D2CSharp Runtime Library (RTL)
+  D2C Runtime Library (RTL)
 
-  This Delphi source file provides a declaration-oriented mock of selected
-  System.SysUtils functionality required by D2CSharp.
+  This Delphi source file provides a common mock interface
+  for the runtime libraries of the source code converters
+  developed by t2t-soft.
 
-  The file serves two purposes:
-  - it provides symbols and routine signatures used while translating Delphi
-    source code;
-  - it provides the basis for generating the corresponding C# mock file.
+  It serves as the basis for generating mock implementations
+  in various target languages. The generated files serve as
+  a starting point for manual completion of the corresponding
+  runtime libraries.
 
-  The routines below intentionally contain no RTL implementation.  Functions
-  return simple default values and procedures have empty bodies.
+  Originally developed for the D2CSharp project.
+
+  This mock interface is based on publicly available API
+  documentation and independently developed declarations.
+
+  No proprietary Embarcadero RTL implementation source code
+  is included in this file.
 
   Copyright (c) 2026 Dr. Detlef Meyer-Eltz, t2t-soft
   SPDX-License-Identifier: Apache-2.0
@@ -27,7 +33,24 @@
   See the License for the specific language governing permissions and
   limitations under the License.
 
-  Part of the D2CSharp project by t2t-soft. See LICENSE and NOTICE.
+  Part of the shared runtime library infrastructure of t2t-soft.
+  See LICENSE and NOTICE.
+}
+
+{
+  Unit-specific notes:
+
+  This Delphi source file provides a declaration-oriented mock of selected
+  System.SysUtils functionality required for source code translation.
+
+  The file serves two purposes:
+  - it provides symbols and routine signatures used while translating Delphi
+    source code;
+  - it provides the basis for generating the corresponding mock files
+    in the supported target languages.
+
+  The routines below intentionally contain no RTL implementation.  Functions
+  return simple default values and procedures have empty bodies.
 }
 
 unit System.SysUtils;
@@ -68,6 +91,9 @@ type
   TBytes = TArray<Byte>;
   //TCharArray = array of Char;
   TCharArray = TArray<Char>;
+
+  TByteArray = array[0..32767] of Byte;
+  PByteArray = ^TByteArray;
 
   { Number of days in the twelve months of a year. }
   TDayTable = array[1..12] of Word;
@@ -357,6 +383,107 @@ type
     cFileName: array[0..259] of WideChar;
     cAlternateFileName: array[0..13] of WideChar;
   end;
+
+  TUncertainState = (Maybe, Yes, No);
+
+  WordRec = packed record
+    Lo, Hi: Byte;
+  end;
+
+  LongRec = packed record
+    Lo, Hi: Word;
+  end;
+
+  Int64Rec = packed record
+    Lo, Hi: Cardinal;
+  end;
+
+  TOSVersion = record
+  public type
+    TArchitecture = (arIntelX86, arIntelX64, arARM32, arARM64);
+    TPlatform = (pfWindows, pfMacOS, pfiOS, pfAndroid, pfWinRT, pfLinux);
+  private
+    class function GetArchitecture: TArchitecture; static;
+    class function GetBuild: Integer; static;
+    class function GetMajor: Integer; static;
+    class function GetMinor: Integer; static;
+    class function GetName: string; static;
+    class function GetPlatform: TPlatform; static;
+    class function GetServicePackMajor: Integer; static;
+    class function GetServicePackMinor: Integer; static;
+  public
+    class function Check(AMajor: Integer): Boolean; overload; static;
+    class function Check(AMajor, AMinor: Integer): Boolean; overload; static;
+    class function Check(AMajor, AMinor, AServicePackMajor: Integer): Boolean; overload; static;
+    class function ToString: string; static;
+    class property Architecture: TArchitecture read GetArchitecture;
+    class property Build: Integer read GetBuild;
+    class property Major: Integer read GetMajor;
+    class property Minor: Integer read GetMinor;
+    class property Name: string read GetName;
+    class property Platform: TPlatform read GetPlatform;
+    class property ServicePackMajor: Integer read GetServicePackMajor;
+    class property ServicePackMinor: Integer read GetServicePackMinor;
+  end;
+
+  TEncoding = class(TObject)
+  private
+    function GetCodePage: Integer;
+    function GetEncodingName: string;
+    function GetIsSingleByte: Boolean;
+    function GetMIMEName: string;
+    class function GetANSI: TEncoding; static;
+    class function GetASCII: TEncoding; static;
+    class function GetBigEndianUnicode: TEncoding; static;
+    class function GetDefault: TEncoding; static;
+    class function GetUnicode: TEncoding; static;
+    class function GetUTF7: TEncoding; static;
+    class function GetUTF8: TEncoding; static;
+  public
+    constructor Create;
+    class function Convert(Source, Destination: TEncoding; const Bytes: TBytes): TBytes; overload; static;
+    class function Convert(Source, Destination: TEncoding; const Bytes: TBytes; StartIndex, Count: Integer): TBytes; overload; static;
+    class procedure FreeEncodings; static;
+    class function GetBufferEncoding(const Buffer: TBytes; var AEncoding: TEncoding): Integer; overload; static;
+    class function GetBufferEncoding(const Buffer: TBytes; var AEncoding: TEncoding; ADefaultEncoding: TEncoding): Integer; overload; static;
+    class function GetEncoding(CodePage: Integer): TEncoding; overload; static;
+    class function GetEncoding(const EncodingName: string): TEncoding; overload; static;
+    function Clone: TEncoding; virtual;
+    function GetByteCount(const Chars: TCharArray): Integer; overload; virtual;
+    function GetByteCount(const Chars: TCharArray; CharIndex, CharCount: Integer): Integer; overload; virtual;
+    function GetByteCount(const S: string): Integer; overload; virtual;
+    function GetBytes(const Chars: TCharArray): TBytes; overload; virtual;
+    function GetBytes(const Chars: TCharArray; CharIndex, CharCount: Integer): TBytes; overload; virtual;
+    function GetBytes(const S: string): TBytes; overload; virtual;
+    function GetCharCount(const Bytes: TBytes): Integer; overload; virtual;
+    function GetCharCount(const Bytes: TBytes; ByteIndex, ByteCount: Integer): Integer; overload; virtual;
+    function GetChars(const Bytes: TBytes): TCharArray; overload; virtual;
+    function GetChars(const Bytes: TBytes; ByteIndex, ByteCount: Integer): TCharArray; overload; virtual;
+    function GetMaxByteCount(CharCount: Integer): Integer; virtual;
+    function GetMaxCharCount(ByteCount: Integer): Integer; virtual;
+    function GetPreamble: TBytes; virtual;
+    function GetString(const Bytes: TBytes): string; overload; virtual;
+    function GetString(const Bytes: TBytes; ByteIndex, ByteCount: Integer): string; overload; virtual;
+    function IsBufferValid(const Buffer: TBytes): Boolean; virtual;
+    function IsStandardEncoding: Boolean;
+    property CodePage: Integer read GetCodePage;
+    property EncodingName: string read GetEncodingName;
+    property IsSingleByte: Boolean read GetIsSingleByte;
+    property MIMEName: string read GetMIMEName;
+    class property ANSI: TEncoding read GetANSI;
+    class property ASCII: TEncoding read GetASCII;
+    class property BigEndianUnicode: TEncoding read GetBigEndianUnicode;
+    class property Default: TEncoding read GetDefault;
+    class property Unicode: TEncoding read GetUnicode;
+    class property UTF7: TEncoding read GetUTF7;
+    class property UTF8: TEncoding read GetUTF8;
+  end;
+
+  TMBCSEncoding = class(TEncoding);
+  TUnicodeEncoding = class(TEncoding);
+  TBigEndianUnicodeEncoding = class(TUnicodeEncoding);
+  TUTF7Encoding = class(TEncoding);
+  TUTF8Encoding = class(TEncoding);
 
   TStringBuilder = class(TObject)
   private
@@ -793,7 +920,21 @@ type
     The C# runtime implementation provides the .NET-specific DException base.
   }
   Exception = class(TObject)
+  private
+    FMessage: string;
+    FHelpContext: Integer;
+    FInnerException: Exception;
+    FStackInfo: Pointer;
+  protected
+    function GetStackTrace: string;
+    procedure SetInnerException;
+    procedure SetStackInfo(AStackInfo: Pointer);
   public
+    class procedure RaiseOuterException(E: Exception); static;
+    class procedure ThrowOuterException(E: Exception); static;
+    function GetBaseException: Exception;
+    function ToString: string; override;
+
     constructor Create(const Msg: string);
     constructor CreateFmt(const Msg: string; const Args: array of const);
 
@@ -838,6 +979,12 @@ type
       const Args: array of const;
       AHelpContext: Integer
     ); overload;
+    property Message: string read FMessage write FMessage;
+    property HelpContext: Integer read FHelpContext write FHelpContext;
+    property InnerException: Exception read FInnerException;
+    property BaseException: Exception read GetBaseException;
+    property StackInfo: Pointer read FStackInfo;
+    property StackTrace: string read GetStackTrace;
   end;
 
   EArgumentException = class(Exception);
@@ -857,6 +1004,7 @@ type
   EAssertionFailed = class(Exception);
   ECFError = class(Exception);
   EConvertError = class(Exception);
+  EListError = class(Exception);
   EEncodingError = class(Exception);
   EIntfCastError = class(Exception);
   EInvalidCast = class(Exception);
@@ -1128,6 +1276,18 @@ function CurrToStr(Value: Currency): string; overload;
 function CurrToStr(
   Value: Currency;
   const FormatSettings: TFormatSettings
+): string; overload;
+
+function CurrToStrF(
+  Value: Currency;
+  Format: TFloatFormat;
+  Digits: Integer
+): string; overload;
+function CurrToStrF(
+  Value: Currency;
+  Format: TFloatFormat;
+  Digits: Integer;
+  const AFormatSettings: TFormatSettings
 ): string; overload;
 
 function StrToCurr(const S: string): Currency; overload;
@@ -2173,6 +2333,254 @@ procedure FreeAndNil(var Obj: TObject);
 implementation
 
 
+{ TOSVersion }
+
+class function TOSVersion.GetArchitecture: TOSVersion.TArchitecture;
+begin
+  Result := arIntelX86;
+end;
+
+class function TOSVersion.GetBuild: Integer;
+begin
+  Result := 0;
+end;
+
+class function TOSVersion.GetMajor: Integer;
+begin
+  Result := 0;
+end;
+
+class function TOSVersion.GetMinor: Integer;
+begin
+  Result := 0;
+end;
+
+class function TOSVersion.GetName: string;
+begin
+  Result := '';
+end;
+
+class function TOSVersion.GetPlatform: TOSVersion.TPlatform;
+begin
+  Result := pfWindows;
+end;
+
+class function TOSVersion.GetServicePackMajor: Integer;
+begin
+  Result := 0;
+end;
+
+class function TOSVersion.GetServicePackMinor: Integer;
+begin
+  Result := 0;
+end;
+
+class function TOSVersion.Check(AMajor: Integer): Boolean;
+begin
+  Result := False;
+end;
+
+class function TOSVersion.Check(AMajor, AMinor: Integer): Boolean;
+begin
+  Result := False;
+end;
+
+class function TOSVersion.Check(AMajor, AMinor, AServicePackMajor: Integer): Boolean;
+begin
+  Result := False;
+end;
+
+class function TOSVersion.ToString: string;
+begin
+  Result := '';
+end;
+
+{ TEncoding }
+
+constructor TEncoding.Create;
+begin
+  inherited Create;
+end;
+
+function TEncoding.GetCodePage: Integer;
+begin
+  Result := 0;
+end;
+
+function TEncoding.GetEncodingName: string;
+begin
+  Result := '';
+end;
+
+function TEncoding.GetIsSingleByte: Boolean;
+begin
+  Result := False;
+end;
+
+function TEncoding.GetMIMEName: string;
+begin
+  Result := '';
+end;
+
+class function TEncoding.GetANSI: TEncoding;
+begin
+  Result := nil;
+end;
+
+class function TEncoding.GetASCII: TEncoding;
+begin
+  Result := nil;
+end;
+
+class function TEncoding.GetBigEndianUnicode: TEncoding;
+begin
+  Result := nil;
+end;
+
+class function TEncoding.GetDefault: TEncoding;
+begin
+  Result := nil;
+end;
+
+class function TEncoding.GetUnicode: TEncoding;
+begin
+  Result := nil;
+end;
+
+class function TEncoding.GetUTF7: TEncoding;
+begin
+  Result := nil;
+end;
+
+class function TEncoding.GetUTF8: TEncoding;
+begin
+  Result := nil;
+end;
+
+class function TEncoding.Convert(Source, Destination: TEncoding; const Bytes: TBytes): TBytes;
+begin
+  Result := nil;
+end;
+
+class function TEncoding.Convert(Source, Destination: TEncoding; const Bytes: TBytes; StartIndex, Count: Integer): TBytes;
+begin
+  Result := nil;
+end;
+
+class procedure TEncoding.FreeEncodings;
+begin
+end;
+
+class function TEncoding.GetBufferEncoding(const Buffer: TBytes; var AEncoding: TEncoding): Integer;
+begin
+  Result := 0;
+end;
+
+class function TEncoding.GetBufferEncoding(const Buffer: TBytes; var AEncoding: TEncoding; ADefaultEncoding: TEncoding): Integer;
+begin
+  Result := 0;
+end;
+
+class function TEncoding.GetEncoding(CodePage: Integer): TEncoding;
+begin
+  Result := nil;
+end;
+
+class function TEncoding.GetEncoding(const EncodingName: string): TEncoding;
+begin
+  Result := nil;
+end;
+
+function TEncoding.Clone: TEncoding;
+begin
+  Result := nil;
+end;
+
+function TEncoding.GetByteCount(const Chars: TCharArray): Integer;
+begin
+  Result := 0;
+end;
+
+function TEncoding.GetByteCount(const Chars: TCharArray; CharIndex, CharCount: Integer): Integer;
+begin
+  Result := 0;
+end;
+
+function TEncoding.GetByteCount(const S: string): Integer;
+begin
+  Result := 0;
+end;
+
+function TEncoding.GetBytes(const Chars: TCharArray): TBytes;
+begin
+  Result := nil;
+end;
+
+function TEncoding.GetBytes(const Chars: TCharArray; CharIndex, CharCount: Integer): TBytes;
+begin
+  Result := nil;
+end;
+
+function TEncoding.GetBytes(const S: string): TBytes;
+begin
+  Result := nil;
+end;
+
+function TEncoding.GetCharCount(const Bytes: TBytes): Integer;
+begin
+  Result := 0;
+end;
+
+function TEncoding.GetCharCount(const Bytes: TBytes; ByteIndex, ByteCount: Integer): Integer;
+begin
+  Result := 0;
+end;
+
+function TEncoding.GetChars(const Bytes: TBytes): TCharArray;
+begin
+  Result := nil;
+end;
+
+function TEncoding.GetChars(const Bytes: TBytes; ByteIndex, ByteCount: Integer): TCharArray;
+begin
+  Result := nil;
+end;
+
+function TEncoding.GetMaxByteCount(CharCount: Integer): Integer;
+begin
+  Result := 0;
+end;
+
+function TEncoding.GetMaxCharCount(ByteCount: Integer): Integer;
+begin
+  Result := 0;
+end;
+
+function TEncoding.GetPreamble: TBytes;
+begin
+  Result := nil;
+end;
+
+function TEncoding.GetString(const Bytes: TBytes): string;
+begin
+  Result := '';
+end;
+
+function TEncoding.GetString(const Bytes: TBytes; ByteIndex, ByteCount: Integer): string;
+begin
+  Result := '';
+end;
+
+function TEncoding.IsBufferValid(const Buffer: TBytes): Boolean;
+begin
+  Result := False;
+end;
+
+function TEncoding.IsStandardEncoding: Boolean;
+begin
+  Result := False;
+end;
+
 { TStringBuilder }
 
 function TStringBuilder.GetCapacity: Integer;
@@ -2877,6 +3285,34 @@ function TDateTimeInfoRec.GetTimeStamp: TDateTime;
 begin
 end;
 
+function Exception.GetStackTrace: string;
+begin
+end;
+
+procedure Exception.SetInnerException;
+begin
+end;
+
+procedure Exception.SetStackInfo(AStackInfo: Pointer);
+begin
+end;
+
+class procedure Exception.RaiseOuterException(E: Exception);
+begin
+end;
+
+class procedure Exception.ThrowOuterException(E: Exception);
+begin
+end;
+
+function Exception.GetBaseException: Exception;
+begin
+end;
+
+function Exception.ToString: string;
+begin
+end;
+
 constructor Exception.Create(const Msg: string);
 begin
 end;
@@ -3312,6 +3748,23 @@ end;
 function CurrToStr(
   Value: Currency;
   const FormatSettings: TFormatSettings
+): string;
+begin
+end;
+
+function CurrToStrF(
+  Value: Currency;
+  Format: TFloatFormat;
+  Digits: Integer
+): string;
+begin
+end;
+
+function CurrToStrF(
+  Value: Currency;
+  Format: TFloatFormat;
+  Digits: Integer;
+  const AFormatSettings: TFormatSettings
 ): string;
 begin
 end;
