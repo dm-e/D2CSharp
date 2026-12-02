@@ -81,6 +81,7 @@ namespace Tests
 
                 b = b && Objfree.ObjfreeInterface.TestObjFreeAll();
                 b = b && Factory.FactoryInterface.testfactory();
+                b = b && Virtualconstructor.VirtualconstructorInterface.VcRunAllTests();
                 b = b && Vstatic.VstaticInterface.TestVStatic();
 
                 // compiling, but yet not implemented units

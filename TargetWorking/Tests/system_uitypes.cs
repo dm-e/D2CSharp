@@ -1377,7 +1377,7 @@ namespace System_uitypes
             bool result = false;
             try
             {
-                result = (((int)(TColorRec.SystemColor)) == 0xFF000000);
+                result = (((uint)(TColorRec.SystemColor)) == 0xFF000000);
                 result = result && (unchecked((uint)(TColorRec.SysWindow)) == 0xFF000005);
                 result = result && (unchecked((uint)(TColorRec.SysHighlight)) == 0xFF00000D);
                 result = result && (unchecked((uint)(TColorRec.SysBtnFace)) == 0xFF00000F);

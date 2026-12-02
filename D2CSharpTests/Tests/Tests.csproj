@@ -81,6 +81,7 @@
     <Compile Include="..\..\TargetWorking\Tests\system_ioutils.cs" Link="system_ioutils.cs" />
     <Compile Include="..\..\TargetWorking\Tests\system_timespan.cs" Link="system_timespan.cs" />
     <Compile Include="..\..\TargetWorking\Tests\system_uitypes.cs" Link="system_uitypes.cs" />
+    <Compile Include="..\..\TargetWorking\Tests\virtualconstructor.cs" Link="virtualconstructor.cs" />
     <Compile Include="..\..\TargetWorking\Tests\vstatic.cs" Link="vstatic.cs" />
   </ItemGroup>
 

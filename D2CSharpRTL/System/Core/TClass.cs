@@ -17,6 +17,15 @@
 
 namespace System
 {
+    public readonly struct DelphiConstructorBody { }
+
+    [AttributeUsage(AttributeTargets.Constructor)]
+    public sealed class DelphiVirtualConstructorAttribute(string name, bool isOverride) : Attribute
+    {
+        public string Name { get; } = name;
+        public bool IsOverride { get; } = isOverride;
+    }
+
     public sealed class TClass : global::System.IEquatable<TClass>
     {
         private readonly global::System.Type _type;
@@ -84,16 +93,9 @@ namespace System
         {
             if (!typeof(T).IsAssignableFrom(_type))
                 throw new InvalidCastException("The runtime class does not inherit from the constructor's class.");
-            Type owner = virtualConstructor ? _type : typeof(T);
-            global::System.Reflection.ConstructorInfo constructor = null;
-            while (owner != null && typeof(T).IsAssignableFrom(owner))
-            {
-                constructor = owner.GetConstructor(global::System.Reflection.BindingFlags.Instance |
-                    global::System.Reflection.BindingFlags.Public | global::System.Reflection.BindingFlags.NonPublic |
-                    global::System.Reflection.BindingFlags.DeclaredOnly, null, signature, null);
-                if (constructor != null || !virtualConstructor) break;
-                owner = owner.BaseType;
-            }
+            var constructor = FindConstructor(typeof(T), signature);
+            if (virtualConstructor)
+                constructor = ResolveVirtualConstructor(typeof(T), signature, constructor);
             if (constructor == null) throw new MissingMethodException(typeof(T).FullName, ".ctor");
             var initialize = FConstructors.GetOrAdd(constructor, static ctor =>
             {
@@ -118,6 +120,46 @@ namespace System
             try { initialize(instance, args); }
             catch { instance.Free(); throw; }
             return instance;
+        }
+
+        private static global::System.Reflection.ConstructorInfo FindConstructor(Type owner, Type[] signature)
+        {
+            return owner.GetConstructor(global::System.Reflection.BindingFlags.Instance |
+                global::System.Reflection.BindingFlags.Public | global::System.Reflection.BindingFlags.NonPublic |
+                global::System.Reflection.BindingFlags.DeclaredOnly | global::System.Reflection.BindingFlags.ExactBinding,
+                null, signature, null);
+        }
+
+        private global::System.Reflection.ConstructorInfo ResolveVirtualConstructor(
+            Type owner, Type[] signature, global::System.Reflection.ConstructorInfo selected)
+        {
+            var slot = GetVirtualConstructorSlot(selected);
+            global::System.Reflection.ConstructorInfo implementation = null;
+            for (Type type = _type; type != owner; type = type.BaseType)
+            {
+                var candidate = FindConstructor(type, signature);
+                if (slot == null)
+                {
+                    // Older generated code carries no slot metadata.
+                    if (candidate != null) return candidate;
+                    continue;
+                }
+
+                var candidateSlot = GetVirtualConstructorSlot(candidate);
+                if (candidateSlot?.Name != slot.Name) continue;
+                if (candidateSlot.IsOverride)
+                    implementation ??= candidate;
+                else
+                    implementation = null; // A reintroduced virtual starts a separate slot.
+            }
+            return implementation ?? selected;
+        }
+
+        private static DelphiVirtualConstructorAttribute GetVirtualConstructorSlot(
+            global::System.Reflection.ConstructorInfo constructor)
+        {
+            return constructor == null ? null : (DelphiVirtualConstructorAttribute)
+                Attribute.GetCustomAttribute(constructor, typeof(DelphiVirtualConstructorAttribute));
         }
 
         public global::System.Exception CreateException(params object[] args)
